@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>مصيدة البريد المزعج</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* single dark look: enchanted night, rune portal, spellbook sections */
+:root{--bg:#07061a;--panel:#131036;--fg:#f1ecff;--mut:#b4abdc;--line:#6f5bc4;--acc:#6ff3ff;--gold:#ffd57a;--red:#ff7ad9;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(ellipse at 50% 0,#2b1766 0,transparent 55%),radial-gradient(ellipse at 100% 60%,#0d3a5c 0,transparent 45%),var(--bg);color:var(--fg);font:18px/2.05 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:700;line-height:1.7;text-wrap:balance}
+a{color:var(--acc)} .wrap{max-width:860px;margin:auto;padding-inline:16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 0 22px #7a5cff66;z-index:5}
+nav{display:flex;gap:18px;overflow-x:auto;padding-block:10px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--gold)} nav a:hover{text-shadow:0 0 10px var(--gold)}
+.hero{text-align:center;padding-block:36px}
+.portal{display:block;width:min(300px,80%);margin:0 auto}
+.spin{transform-origin:150px 150px;animation:spin 40s linear infinite}.back{animation-direction:reverse;animation-duration:25s}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}} @keyframes float{50%{transform:translateY(-12px)}}
+h1{font-size:clamp(1.6rem,5vw,2.6rem);color:var(--gold);text-shadow:0 0 24px #ffb84d99;margin:18px 0 28px}
+.tag{font:13px monospace;color:var(--acc);letter-spacing:.2em;text-transform:uppercase;margin:0}
+section .tag{text-align:right}
+.btn{display:inline-block;border:2px solid var(--gold);color:var(--gold);border-radius:99px;padding:8px 32px;text-decoration:none;box-shadow:0 0 18px #ffd57a77,inset 0 0 12px #ffd57a44}
+section{margin-top:36px;padding:30px 22px;background:linear-gradient(160deg,#1b1548,var(--panel) 60%);border:1px solid var(--line);outline:1px solid #ffd57a55;outline-offset:5px;border-radius:14px;box-shadow:0 0 34px #6b4dff33}
+h2{color:var(--gold);margin:8px 0 14px} h2::before,h2::after{content:" ✦ ";color:var(--red)} h3{color:var(--acc)} .who{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:20px 12px;border:1px solid var(--line);border-radius:80px 80px 14px 14px;background:var(--bg);color:var(--fg);text-decoration:none;transition:.25s}
+a.card:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 0 26px #6ff3ff77}
+.card span{color:var(--acc);font:700 20px monospace;text-shadow:0 0 10px var(--acc)} .card small{color:var(--mut)}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:480px} th,td{border:1px solid var(--line);padding:8px 10px;text-align:right} th{color:var(--gold);background:var(--bg)}
+pre{background:#04030f;border:1px solid var(--acc);border-radius:10px;padding:14px;overflow-x:auto;text-align:left;font:13px/1.7 monospace;box-shadow:0 0 16px #6ff3ff33}
+.nest,.nest div{border:1px solid var(--acc);border-radius:20px;padding:10px;box-shadow:inset 0 0 18px #6ff3ff33} .nest div{margin-top:8px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;list-style:none;padding:0}
+.flow li{border:1px solid var(--red);border-radius:99px;padding:14px;text-align:center;box-shadow:0 0 14px #ff7ad955}.flow b{display:block;color:var(--gold)}
+footer{padding-block:30px;font-size:14px;text-align:center;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.spin,.float{animation:none}html{scroll-behavior:auto}}
+button.lang{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:2px 14px;font:inherit;cursor:pointer;flex:none}
+[lang=en] th,[lang=en] td,[lang=en] .tag,[lang=en] .card small{text-align:left}[lang=en] .hero .tag{text-align:center}
+body{background:#010604}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#00ff9d2e,transparent 55%),radial-gradient(ellipse at 100% 100%,#00c2a826,transparent 50%),#010604}
+:root{--bg:#020a07;--panel:#06140f;--fg:#e9fff5;--mut:#92bfaa;--line:#1f7a55;--acc:#5fffd0;--gold:#7dff9b;--red:#c6ff5e}
+section{background:#04120dee;border-color:var(--line);outline-color:#5fffd044;box-shadow:0 0 34px #00ff9d26}
+header{box-shadow:0 0 22px #00ff9d55}
+h1{text-shadow:0 0 24px #00ff9d99}
+.btn{box-shadow:0 0 18px #7dff9b66,inset 0 0 12px #7dff9b33}
+a.card:hover{box-shadow:0 0 26px #5fffd077}
+.flow li{box-shadow:0 0 14px #c6ff5e44}
+
+/* وضوح الخط العربي */
+body{font-weight:400;letter-spacing:0;word-spacing:.05em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* background matched to the reference site: deep navy, faint grid, soft cyan/violet glows */
+:root{--bg:#060a14;--panel:#0e1729;--fg:#e8eefc;--mut:#8fa1c2;--line:#1b2a47;--acc:#00d8ff;--gold:#22d3ee;--red:#7c9cff}
+html{background:#060a14}
+body{background:#060a14}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 40% at 12% 0,#00c8ff24,transparent 70%),radial-gradient(55% 40% at 100% 75%,#7c5cff22,transparent 70%),linear-gradient(#78a0dc0f 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#78a0dc0f 1px,transparent 1px) 0 0/44px 44px}
+#sky{display:none}
+header{background:#060a14e6;backdrop-filter:blur(10px);border-bottom:1px solid #1b2a47;box-shadow:none}
+section{background:#0e1729f2;border:1px solid #1b2a47;outline:none;border-radius:18px;box-shadow:0 12px 34px #0007}
+.card{background:#0b1324;border:1px solid #1b2a47;border-radius:16px}
+h1{color:#fff;text-shadow:none}
+h2{color:#fff;text-shadow:none}
+h3{color:#22d3ee}
+.btn{border-color:transparent;color:#04101c;background:linear-gradient(90deg,#00b8ff,#7c5cff);box-shadow:0 0 24px #00b8ff55}
+.ailogo{width:170px;height:170px;margin:12px auto 8px;display:grid;place-items:center;border:3px solid #0a9be0;border-radius:44px;background:radial-gradient(circle at 50% 45%,#0a1a30,#050914 70%);box-shadow:0 0 34px #0a9be0aa,0 0 70px #0a9be044,inset 0 0 28px #0a9be033;transform:rotate(-3deg);animation:ailogo 5s ease-in-out infinite}
+.ailogo span{font:900 76px/1 Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-style:italic;letter-spacing:-2px;color:#0b84cc;text-shadow:0 0 18px #0b84cc88}
+@keyframes ailogo{50%{transform:rotate(-3deg) translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.ailogo{animation:none}}
+@media print{body::before{display:none}}
+
+p,li,td,th{color:#f4fff9;font-weight:400}
+.who,.card small{color:#b8e6d0}
+h1{text-shadow:0 0 12px #00ff9d66;font-size:clamp(1.5rem,4.6vw,2.3rem);line-height:1.8}
+h2{font-size:1.7rem;text-shadow:none}
+h3{font-size:1.25rem;text-shadow:none;margin:22px 0 6px}
+nav a,.btn,button.lang,.card strong{font-family:Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:600}
+nav a{font-size:16px}
+th,td{font-size:16px;line-height:1.8}
+pre,code,.tag,.card span{font-family:ui-monospace,Consolas,Menlo,monospace}
+
+/* روبوت يرقص */
+.portal .bot{transform-origin:150px 232px;animation:bop .6s ease-in-out infinite}
+.portal .head{transform-origin:150px 128px;animation:nod 1.2s ease-in-out infinite}
+.portal .arml{transform-origin:122px 144px;animation:armL 1.2s ease-in-out infinite}
+.portal .armr{transform-origin:178px 144px;animation:armR 1.2s ease-in-out infinite}
+.portal .legl{transform-origin:137px 192px;animation:legL .6s ease-in-out infinite}
+.portal .legr{transform-origin:163px 192px;animation:legR .6s ease-in-out infinite}
+.portal .shadow{transform-origin:150px 238px;animation:shad .6s ease-in-out infinite}
+.portal .chest{animation:pulse .6s ease-in-out infinite}
+.portal .blink{animation:pulse .6s steps(2) infinite}
+.portal .note{animation:note 2.4s ease-in infinite}.portal .n2{animation-delay:1.2s}
+@keyframes bop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes nod{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes armL{0%,100%{transform:rotate(8deg)}50%{transform:rotate(145deg)}}
+@keyframes armR{0%,100%{transform:rotate(-145deg)}50%{transform:rotate(-8deg)}}
+@keyframes legL{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes legR{0%,100%{transform:rotate(18deg)}50%{transform:rotate(0)}}
+@keyframes shad{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes note{0%{opacity:0;transform:translateY(14px)}25%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+@media (prefers-reduced-motion:reduce){.portal .bot,.portal .head,.portal .arm,.portal .leg,.portal .shadow,.portal .chest,.portal .blink,.portal .note{animation:none}.portal .note{opacity:1}}
+
+/* زر PDF */
+button.pdfbtn{flex:none;background:var(--gold);color:#04120a;border:1px solid var(--gold);border-radius:99px;padding:2px 16px;font:700 15px Cairo,"IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer;box-shadow:0 0 14px #7dff9b66}
+button.pdfbtn:hover{filter:brightness(1.12)}
+/* الطباعة / حفظ PDF */
+@page{size:A4;margin:14mm}
+@media print{
+:root{color-scheme:light!important}
+html{font-size:12pt;background:#fff!important}
+body{background:#fff!important}
+*{color:#111!important;text-shadow:none!important;box-shadow:none!important;background:transparent!important;animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body::before,#sky,#pdftoast,header,.btn,.pdfbtn,.lang,.portal .spin{display:none!important}
+body{font-size:12pt;line-height:1.9}
+.wrap{max-width:none;padding:0}
+.hero{padding-block:0 10px;break-after:avoid}
+.portal{width:150px}
+.portal .note{opacity:1!important}
+h1{font-size:20pt;margin:10px 0 14px}
+h1,h2,h3{color:#0a5c3a!important;break-after:avoid}
+h2::before,h2::after{color:#0a5c3a!important}
+section{border:1px solid #9bb;outline:none!important;border-radius:8px;padding:16px 14px;margin-top:16px}
+#contents,#en-contents{break-after:page}
+.tag{color:#555!important}
+a{color:#0645ad!important}
+pre{background:#f3f3f3!important;border:1px solid #aaa;white-space:pre-wrap;break-inside:avoid}
+table{min-width:0;break-inside:avoid}
+th{background:#e8efe9!important}
+th,td{border:1px solid #888}
+.card,.flow li,.nest,.nest div{border:1px solid #999;break-inside:avoid}
+.scroll{overflow:visible}
+li,p{orphans:3;widows:3}
+footer{color:#555!important}
+}
+</style>
+<div dir="rtl" lang="ar" id="home">
+<header><nav class="wrap"><button class="lang" type="button" lang="en">English</button><button class="pdfbtn deckbtn" type="button" onclick="openDeck()">▶ عرض تقديمي</button><button class="pdfbtn" type="button" onclick="savePDF()" title="في نافذة الطباعة اختر: حفظ كـ PDF">تحميل PDF ⬇</button><a href="#home">الرئيسية</a><a href="#contents">الفهرس</a><a href="#s1">AI</a><a href="#s2">ML</a><a href="#s3">DL</a><a href="#s4">المقارنة</a><a href="#s5">GenAI</a><a href="#refs">المراجع</a></nav></header>
+<main class="wrap">
+<div class="hero"><div class="ailogo" role="img" aria-label="AI"><span>AI</span></div><p class="tag" dir="ltr">Spam or not spam?</p><h1>إلى أي مدى يختلف دور المبرمج في كتابة القواعد صراحةً عن دوره في تدريب نموذج تعلم آلي عند تصنيف البريد المزعج؟</h1><a class="btn" href="#intro">ادخل البوابة</a></div>
+<section id="contents"><h2>فهرس البحث</h2><div class="grid"><a class="card" href="#intro"><span>01</span><strong>المقدمة</strong><small dir="ltr">Introduction</small></a><a class="card" href="#s1"><span>02</span><strong>الذكاء الاصطناعي والبرمجة التقليدية</strong><small dir="ltr">AI &amp; Traditional Programming</small></a><a class="card" href="#s2"><span>03</span><strong>تعلم الآلة</strong><small dir="ltr">Machine Learning</small></a><a class="card" href="#s3"><span>04</span><strong>التعلم العميق</strong><small dir="ltr">Deep Learning</small></a><a class="card" href="#s4"><span>05</span><strong>مقارنة النهجين</strong><small dir="ltr">Comparison</small></a><a class="card" href="#s5"><span>06</span><strong>الذكاء الاصطناعي التوليدي</strong><small dir="ltr">Generative AI</small></a><a class="card" href="#answer"><span>07</span><strong>الإجابة المشتركة للفريق</strong><small dir="ltr">Team Answer</small></a><a class="card" href="#conclusion"><span>08</span><strong>الخلاصة والتوصيات</strong><small dir="ltr">Conclusion</small></a><a class="card" href="#refs"><span>09</span><strong>المراجع</strong><small dir="ltr">References</small></a><a class="card" href="#ai"><span>10</span><strong>الإفصاح عن الذكاء الاصطناعي</strong><small dir="ltr">AI Disclosure</small></a><a class="card" href="#appendix"><span>11</span><strong>الملاحق</strong><small dir="ltr">Appendices</small></a></div></section>
+<section id="intro"><p class="tag" dir="ltr">01 / Introduction</p><h2>المقدمة</h2><p>أصبح البريد الإلكتروني وسيلة أساسية للتواصل في الدراسة والعمل والمعاملات اليومية. نستقبل عليه إشعارات المدرسة أو الجامعة، ورسائل البنوك، وتأكيدات الشراء، ورسائل الأصدقاء. لكن إلى جانب هذه الرسائل المفيدة تصل رسائل لم نطلبها، بعضها إعلانات متكررة، وبعضها محاولات احتيال تسعى إلى سرقة كلمات المرور أو البيانات المالية، وبعضها يحمل روابط أو مرفقات ضارة. هذا ما نسميه البريد المزعج.</p>
+<p>اخترنا البريد المزعج لأنه مشكلة يعرفها كل من يستخدم البريد الإلكتروني، ويمكن حلها بأكثر من طريقة، فتظهر من خلالها الفروق بين تقنيات الذكاء الاصطناعي ودور المبرمج في كل منها. وهو أيضاً مشكلة متغيرة، لأن مرسلي الرسائل المزعجة يبدلون أساليبهم كلما اكتشفوا أن رسائلهم تُحجب. لذلك لا يكفي أن نبني حلاً مرة واحدة ثم نتركه، بل يحتاج الحل إلى متابعة وتحديث.</p>
+<p>كما أن الخطأ في هذه المشكلة له ثمن في الاتجاهين. فإذا مرّت رسالة احتيالية إلى صندوق الوارد فقد يقع المستخدم ضحية لها، وإذا حُجبت رسالة سليمة فقد يفوّت المستخدم موعداً مهماً أو فرصة عمل. ولهذا يساعدنا هذا المثال على التفكير في معنى «النظام الجيد»، وفي مسؤولية من يصممه.</p>
+<h3>أهداف البحث</h3>
+<ul>
+<li>التعرف على مفهوم الذكاء الاصطناعي وفروعه الأساسية.</li>
+<li>توضيح كيف تُحل المشكلة بالبرمجة التقليدية وكيف تُحل بتعلم الآلة.</li>
+<li>فهم الفكرة العامة للشبكات العصبية والتعلم العميق وحدودها.</li>
+<li>مقارنة دور المبرمج في كل نهج من حيث المهام والمدخلات والجهد.</li>
+<li>مناقشة أثر الذكاء الاصطناعي التوليدي على عمل المبرمج، ومخاطر الاعتماد عليه دون تحقق.</li>
+</ul>
+<h3>الأسئلة الفرعية</h3>
+<ol>
+<li>ما الذي يكتبه المبرمج بنفسه، وما الذي يتعلمه النموذج من البيانات؟</li>
+<li>كيف تؤثر جودة البيانات على دقة التصنيف؟</li>
+<li>متى تكون القواعد الصريحة كافية، ومتى نحتاج إلى نموذج متعلم؟</li>
+<li>ما الذي يتغير عندما يستخدم المبرمج أداة توليدية لكتابة الشيفرة؟</li>
+</ol>
+<h3>منهج البحث</h3>
+<p>اعتمدنا على القراءة في مصادر تعليمية وتقنية منشورة، ثم قسمنا الموضوع إلى خمسة أقسام يتولى كل طالب منها قسماً. استخدمنا مثالاً واحداً، هو البريد المزعج، في جميع الأقسام حتى تسهل المقارنة. والأمثلة البرمجية والرقمية الواردة في البحث مبسطة لغرض الشرح، وليست نتائج تجارب أجريناها.</p></section><section id="s1"><p class="tag" dir="ltr">02 / AI &amp; Traditional Programming</p><h2>الذكاء الاصطناعي والبرمجة التقليدية</h2><p class="who">إعداد الطالب 1: محمد</p><h3>مفهوم الذكاء الاصطناعي</h3>
+<p>الذكاء الاصطناعي مجال يهتم ببناء أنظمة تؤدي مهام تحتاج عادةً إلى ذكاء بشري، مثل فهم اللغة والتعرف على الصور واتخاذ القرار. وهو المظلة الأوسع: بداخله تعلم الآلة، وبداخل تعلم الآلة التعلم العميق، ومعظم الذكاء الاصطناعي التوليدي الحديث قائم على التعلم العميق.</p>
+<div class="nest">الذكاء الاصطناعي <b>AI</b><div>تعلم الآلة <b>ML</b><div>التعلم العميق <b>DL</b><div>الذكاء الاصطناعي التوليدي <b>GenAI</b></div></div></div></div>
+<p>ويمكن تصور هذه العلاقة على شكل دوائر متداخلة. فليس كل نظام ذكاء اصطناعي يتعلم من البيانات، إذ توجد أنظمة تعتمد على قواعد ومعرفة يكتبها الخبراء. وليس كل نموذج تعلم آلي شبكة عميقة، فهناك طرق أبسط تعمل جيداً في كثير من المشكلات.</p>
+<h3>الذكاء الاصطناعي من حولنا</h3>
+<p>نتعامل مع تطبيقات الذكاء الاصطناعي كثيراً، وأحياناً دون أن ننتبه. من أمثلتها اقتراح الكلمة التالية عند الكتابة على الهاتف، وفتح الهاتف بالتعرف على الوجه، واقتراح مقاطع الفيديو، والترجمة الآلية، وتقدير زمن الوصول في تطبيقات الخرائط، وتصنيف رسائل البريد. هذه الأنظمة متخصصة في مهام محددة، فالنظام الذي يصنف البريد لا يستطيع قيادة سيارة، ولا يفهم العالم كما يفهمه الإنسان.</p>
+<h3>البرمجة التقليدية: الفكرة الأساسية</h3>
+<p>في البرمجة التقليدية يكتب المبرمج تعليمات دقيقة تحدد ما يفعله الحاسوب في كل حالة. يمكن تلخيصها بالمعادلة الآتية: بيانات وقواعد تدخل إلى البرنامج، فتخرج النتائج. المبرمج هنا هو مصدر المعرفة، والحاسوب ينفذ ما كُتب له فقط. فإذا ظهرت حالة لم يفكر فيها المبرمج، تصرف البرنامج حسب القواعد الموجودة حتى لو كانت النتيجة غير مناسبة.</p>
+<p>هذا الأسلوب ممتاز في المشكلات ذات القوانين الواضحة، مثل حساب مجموع فاتورة، أو التحقق من أن كلمة المرور تحتوي على عدد معين من الأحرف، أو ترتيب أسماء الطلاب أبجدياً.</p>
+<h3>كيف يحل المبرمج مشكلة البريد المزعج بقواعد صريحة</h3>
+<p>في البرمجة التقليدية يفكر المبرمج بنفسه في علامات البريد المزعج، ثم يكتبها شروطاً ينفذها الحاسوب حرفياً. مثال مبسط:</p>
+<pre dir="ltr"><code>if sender in blocked_list:
+    result = &quot;spam&quot;
+elif &quot;free prize&quot; in message.lower():
+    result = &quot;spam&quot;
+else:
+    result = &quot;not spam&quot;
+</code></pre>
+<p>يفحص البرنامج أولاً هل المرسل موجود في قائمة المحظورين، فإن كان موجوداً صنف الرسالة مزعجة. وإن لم يكن، بحث عن عبارة «free prize» في نص الرسالة بعد تحويله إلى أحرف صغيرة، حتى لا يهم إن كُتبت العبارة بأحرف كبيرة أو صغيرة. وإذا لم يتحقق أي من الشرطين اعتُبرت الرسالة سليمة.</p>
+<p>هذه الطريقة واضحة وسهلة التفسير، لكن المرسل المزعج يستطيع التحايل عليها بكتابة الكلمة بشكل مختلف، فيضطر المبرمج إلى إضافة قواعد جديدة باستمرار.</p>
+<h3>تطوير القواعد باستخدام النقاط</h3>
+<p>يمكن تحسين الطريقة بدلاً من الحكم بعلامة واحدة، وذلك بإعطاء كل علامة عدداً من النقاط، ثم مقارنة المجموع بحد معين:</p>
+<pre dir="ltr"><code>score = 0
+if &quot;free&quot; in message.lower():
+    score += 2
+if &quot;urgent&quot; in message.lower():
+    score += 2
+if link_count &gt; 3:
+    score += 3
+if sender in contacts:
+    score -= 5
+
+result = &quot;spam&quot; if score &gt;= 4 else &quot;not spam&quot;
+</code></pre>
+<p>بهذا لا تكفي كلمة واحدة للحكم على الرسالة، وتقل احتمالية حجب رسالة من صديق لمجرد أنها تحتوي على كلمة «free». لكن المبرمج ما زال هو من يختار الكلمات، ويحدد نقاط كل منها، ويقرر الحد الفاصل. وإذا كانت اختياراته غير مناسبة فلن يصححها البرنامج من تلقاء نفسه.</p>
+<h3>أمثلة على التحايل</h3>
+<ul>
+<li>كتابة الكلمة بمسافات بين الأحرف، مثل «f r e e».</li>
+<li>استبدال حرف برقم، مثل «pr1ze».</li>
+<li>وضع النص داخل صورة حتى لا يقرأه الشرط النصي.</li>
+<li>تغيير عنوان المرسل في كل مرة لتجاوز قائمة الحظر.</li>
+<li>صياغة الرسالة بأسلوب رسمي يشبه رسائل المؤسسات.</li>
+</ul>
+<p>كل حيلة من هذه تحتاج إلى قاعدة جديدة، ومع كثرة القواعد يصعب فهم البرنامج وصيانته، وقد تتعارض قاعدة قديمة مع قاعدة جديدة.</p>
+<h3>مهام المبرمج</h3>
+<ul>
+<li>تحليل أمثلة من البريد المزعج واستخراج علاماته</li>
+<li>صياغة القواعد وكتابتها في الشيفرة</li>
+<li>اختبار البرنامج على رسائل متنوعة</li>
+<li>معالجة الأخطاء: رسالة سليمة حُجبت، أو مزعجة مرّت</li>
+<li>تحديث القواعد كلما تغيرت أساليب المزعجين</li>
+<li>توثيق سبب كل قاعدة حتى يسهل تعديلها لاحقاً</li>
+</ul>
+<h3>مخطط الخطوات</h3>
+<ol>
+<li>دراسة أمثلة من الرسائل المزعجة</li>
+<li>كتابة القواعد صراحةً</li>
+<li>اختبار البرنامج</li>
+<li>تعديل القواعد ثم إعادة الاختبار</li>
+</ol>
+<h3>مزايا النهج وعيوبه</h3>
+<p>من مزاياه أنه يمكن البدء به سريعاً دون جمع بيانات كثيرة، وأن سبب كل قرار معروف، وأن تعديل قاعدة محددة سهل. ومن عيوبه أنه يعتمد على قدرة المبرمج على توقع الحالات، وأنه يصعب توسيعه عندما تتعدد الأنماط واللغات، وأنه يحتاج إلى متابعة يدوية مستمرة.</p>
+<h3>المصادر</h3>
+<ul>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google for Developers: Rules of Machine Learning</a></li>
+</ul>
+<p>تاريخ الاطلاع: 5 ديسمبر 2026</p></section><section id="s2"><p class="tag" dir="ltr">03 / Machine Learning</p><h2>تعلم الآلة</h2><p class="who">إعداد الطالب 2: يس</p><h3>تعلم الآلة</h3>
+<p>تعلم الآلة فرع من الذكاء الاصطناعي يستنتج فيه النموذج الأنماط من البيانات، بدلاً من أن يكتب المبرمج كل قاعدة بنفسه.</p>
+<p>ويمكن تلخيص الفرق عن البرمجة التقليدية هكذا: في البرمجة التقليدية نعطي الحاسوب البيانات والقواعد ليخرج النتائج، أما في التعلم بإشراف فنعطيه البيانات والنتائج الصحيحة ليتعلم منها نموذجاً يربط بينهما، ثم نستخدم هذا النموذج مع بيانات جديدة. ولا يعني ذلك أن المبرمج اختفى، بل إن عمله انتقل من كتابة قواعد الحكم إلى تهيئة الظروف التي يتعلم فيها النموذج قواعد مناسبة.</p>
+<h3>مصطلحات أساسية</h3>
+<ul>
+<li><strong>المثال:</strong> وحدة واحدة من البيانات، مثل رسالة بريد واحدة.</li>
+<li><strong>الخاصية:</strong> معلومة تصف المثال، مثل عدد الروابط أو وجود كلمة معينة أو عنوان المرسل.</li>
+<li><strong>التسمية:</strong> الإجابة الصحيحة للمثال، وهي هنا «مزعج» أو «سليم».</li>
+<li><strong>النموذج:</strong> ما ينتج عن التدريب، ويستخدم لتوقع تسمية الأمثلة الجديدة.</li>
+<li><strong>التدريب:</strong> عملية ضبط النموذج اعتماداً على الأمثلة.</li>
+</ul>
+<h3>الفرق بين التعلم بإشراف وبدون إشراف</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>بإشراف</th>
+<th>بدون إشراف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>البيانات</td>
+<td>مسماة: لكل مثال إجابة صحيحة</td>
+<td>غير مسماة</td>
+</tr>
+<tr>
+<td>الهدف</td>
+<td>توقع التسمية لأمثلة جديدة</td>
+<td>اكتشاف مجموعات أو أنماط</td>
+</tr>
+<tr>
+<td>مثال</td>
+<td>تصنيف الرسالة: مزعجة أو سليمة</td>
+<td>تجميع الرسائل المتشابهة</td>
+</tr>
+</tbody>
+</table></div>
+<p>تصنيف البريد المزعج مثال معروف على التعلم بإشراف، لأننا نعرف مسبقاً الفئتين المطلوبتين. أما التعلم بدون إشراف فقد يفيد في اكتشاف مجموعة من الرسائل المتشابهة وصلت إلى عدد كبير من المستخدمين، فينتبه الفريق إلى حملة احتيال جديدة. لكن النموذج في هذه الحالة لا يخبرنا من تلقاء نفسه أن المجموعة مزعجة، بل يحتاج الأمر إلى من يفحصها ويفسرها.</p>
+<p>وهناك أنواع أخرى من تعلم الآلة، منها التعلم المعزز الذي يتعلم فيه النظام من خلال المكافأة والعقاب على أفعاله، ويستخدم مثلاً في بعض الألعاب والروبوتات.</p>
+<h3>دور المبرمج في تدريب نموذج لتصنيف البريد المزعج</h3>
+<ul>
+<li><strong>جمع البيانات:</strong> عدد كبير ومتنوع من الرسائل المزعجة والسليمة.</li>
+<li><strong>التنظيف:</strong> حذف الرسائل المكررة أو التالفة وتوحيد شكل البيانات.</li>
+<li><strong>التسمية:</strong> وضع وسم «مزعج» أو «سليم» على كل رسالة ومراجعة الأوسمة.</li>
+<li><strong>التمثيل:</strong> تحويل نص الرسالة إلى أرقام يستطيع النموذج التعامل معها.</li>
+<li><strong>التقسيم:</strong> فصل جزء للتدريب وجزء للتحقق وجزء للاختبار النهائي.</li>
+<li><strong>التدريب:</strong> يتوقع النموذج التسمية، ويقارنها بالصحيحة، ثم يعدّل نفسه لتقليل الخطأ، ويتكرر ذلك.</li>
+<li><strong>الاختبار:</strong> تجربته على رسائل لم يتدرب عليها، مع إخفاء تسمياتها ثم مقارنة توقعاته بها.</li>
+<li><strong>المتابعة:</strong> مراقبة أدائه بعد تشغيله، وإعادة تدريبه عند تغير أساليب المزعجين.</li>
+</ul>
+<h3>كيف تتحول الرسالة إلى أرقام</h3>
+<p>الحاسوب يتعامل مع الأرقام، لذلك نحتاج إلى طريقة لتمثيل النص. من أبسط الطرق أن نحدد قائمة من الكلمات، ثم نعد مرات ظهور كل كلمة في الرسالة. فإذا كانت القائمة «جائزة، اجتماع، رابط»، وكانت الرسالة تحتوي على كلمة «جائزة» مرتين وكلمة «رابط» مرة واحدة، أصبح تمثيلها: 2، 0، 1. بعد ذلك يتعلم النموذج أي الأنماط الرقمية ترتبط أكثر بالرسائل المزعجة. وهذه طريقة مبسطة تهمل ترتيب الكلمات، وتوجد طرق أحدث تراعي السياق.</p>
+<h3>أثر جودة البيانات المسماة على دقة التصنيف</h3>
+<p>النموذج يتعلم مما نعطيه. إذا وُسمت رسائل سليمة خطأً بأنها مزعجة، تعلّم النموذج هذا الخطأ وحجب رسائل مهمة. وإذا كانت كل الأمثلة المزعجة عن الجوائز، فقد يفشل في كشف رسائل الاحتيال البنكي. لذلك تحتاج الدقة إلى بيانات صحيحة التسمية وكبيرة ومتنوعة معاً.</p>
+<p>ومن المشكلات الأخرى اختلاف التسمية بين الأشخاص، فقد يرى أحدهم أن النشرة الإعلانية مزعجة ويراها آخر مفيدة. لهذا يحسن وضع تعليمات واضحة للتسمية قبل البدء. كذلك إذا كانت بيانات التدريب بالإنجليزية فقط، فقد يضعف النموذج كثيراً أمام الرسائل العربية. ويجب أيضاً احترام الخصوصية، لأن رسائل البريد قد تحتوي على معلومات شخصية، فلا تُستخدم دون إذن، وتُحذف منها البيانات الحساسة.</p>
+<h3>كيف نقيس نجاح النموذج</h3>
+<p>نفترض مثالاً للتوضيح فقط: اختبرنا نموذجاً على 1000 رسالة، منها 200 مزعجة و800 سليمة. كشف النموذج 180 رسالة مزعجة وفاتته 20، وصنف 40 رسالة سليمة على أنها مزعجة.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>المقياس</th>
+<th>معناه</th>
+<th>الحساب في المثال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الدقة العامة</td>
+<td>نسبة التصنيفات الصحيحة من الكل</td>
+<td>(180 + 760) ÷ 1000 = 94%</td>
+</tr>
+<tr>
+<td>دقة الإنذار</td>
+<td>كم من الرسائل المحجوبة كان مزعجاً فعلاً</td>
+<td>180 ÷ 220 = 82% تقريباً</td>
+</tr>
+<tr>
+<td>الاستدعاء</td>
+<td>كم من الرسائل المزعجة كُشف</td>
+<td>180 ÷ 200 = 90%</td>
+</tr>
+</tbody>
+</table></div>
+<p>ولا تكفي الدقة العامة وحدها. فلو صنف نموذج كل الرسائل على أنها سليمة، لحصل في هذا المثال على دقة 80%، مع أنه لم يكشف رسالة مزعجة واحدة. لذلك يختار المبرمج المقاييس التي تناسب خطورة كل نوع من الأخطاء.</p>
+<h3>مخطط الخطوات</h3>
+<ol>
+<li>جمع الرسائل</li>
+<li>تسميتها: مزعج أو سليم</li>
+<li>تدريب النموذج</li>
+<li>اختباره على رسائل جديدة، وتحسين البيانات عند ضعف النتائج</li>
+</ol>
+<h3>المصادر</h3>
+<ul>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google for Developers: Supervised Learning</a></li>
+<li><a href="https://cloud.google.com/discover/what-is-supervised-learning">Google Cloud: What is supervised learning?</a></li>
+</ul>
+<p>تاريخ الاطلاع: 5 ديسمبر 2026</p></section><section id="s3"><p class="tag" dir="ltr">04 / Deep Learning</p><h2>التعلم العميق</h2><p class="who">إعداد الطالب 3: دانيال</p><h3>الشبكات العصبية الاصطناعية</h3>
+<p>التعلم العميق نوع من تعلم الآلة يستخدم شبكات عصبية متعددة الطبقات. تتكون الشبكة من وحدات حسابية تسمى العصبونات، ولكل اتصال بينها وزن يحدد مدى تأثيره. تستقبل طبقة الإدخال خصائص الرسالة، وتحولها الطبقات المخفية خطوة بعد خطوة، ثم تعطي طبقة الإخراج النتيجة، مثل احتمال أن تكون الرسالة مزعجة.</p>
+<p>وكلمة «العميق» تشير إلى تعدد الطبقات بين الإدخال والإخراج، ولا تعني أن النظام يفهم الأمور فهماً عميقاً كما يفعل الإنسان.</p>
+<h3>ماذا يحدث داخل العصبون</h3>
+<p>يستقبل العصبون عدداً من القيم، ويضرب كل قيمة في وزنها، ثم يجمع النواتج ويضيف إليها قيمة تسمى الانحياز. بعد ذلك يمرر المجموع على دالة تنشيط تحدد قيمة الخرج. ومن دوال التنشيط الشائعة دالة ReLU التي تحول القيم السالبة إلى صفر وتترك الموجبة كما هي، ودالة Sigmoid التي تحول أي عدد إلى قيمة بين صفر وواحد، فتصلح للتعبير عن الاحتمال. ودوال التنشيط مهمة لأنها تمكن الشبكة من تعلم علاقات معقدة لا يمكن تمثيلها بخط مستقيم.</p>
+<h3>مثال حسابي مبسط</h3>
+<p>نفترض عصبوناً يستقبل خاصيتين: وجود رابط مشبوه وقيمته 1، ووجود المرسل في جهات الاتصال وقيمته 1. ونفترض أن وزن الخاصية الأولى 3، ووزن الثانية سالب 4، والانحياز صفر. المجموع يساوي 3 ناقص 4، أي سالب 1. معنى ذلك أن معرفة المرسل خففت من أثر الرابط المشبوه. هذه الأرقام من اختيارنا للشرح، أما في الشبكة الحقيقية فيتعلم التدريب قيم الأوزان.</p>
+<h3>شكل طبقات الشبكة</h3>
+<ol class="flow"><li><b>الإدخال</b>كلمات الرسالة</li><li><b>مخفية 1</b>أنماط بسيطة</li><li><b>مخفية 2</b>أنماط مركبة</li><li><b>الإخراج</b>احتمال الإزعاج</li></ol>
+<p>رسم مبسط: كل عصبون يتصل عادةً بعصبونات الطبقة التالية، وتسميات الطبقات المخفية للتوضيح فقط.</p>
+<h3>كيف تتدرب الشبكة</h3>
+<ol>
+<li>تمرير البيانات للأمام وإنتاج توقع</li>
+<li>حساب مقدار الخطأ</li>
+<li>الانتشار العكسي: تحديد مساهمة كل وزن في الخطأ</li>
+<li>تعديل الأوزان ثم التكرار</li>
+</ol>
+<p>تبدأ الأوزان عادةً بقيم عشوائية صغيرة، فتكون التوقعات الأولى ضعيفة. تقيس دالة الخسارة الفرق بين التوقع والإجابة الصحيحة، ثم يحدد الانتشار العكسي الاتجاه الذي ينبغي أن يتغير فيه كل وزن. ويحدد معدل التعلم حجم التعديل في كل خطوة: إذا كان كبيراً جداً فقد يتخطى النموذج الحل المناسب، وإذا كان صغيراً جداً أصبح التدريب بطيئاً. وتسمى الدورة الكاملة على جميع بيانات التدريب حقبة، ويحتاج التدريب غالباً إلى عدة حقب.</p>
+<h3>لماذا نستخدم التعلم العميق مع النصوص</h3>
+<p>في الطرق البسيطة يختار المبرمج الخصائص يدوياً في الغالب، مثل عدد الروابط وعدد علامات التعجب. أما الشبكات العميقة فتستطيع تعلم خصائص مفيدة من البيانات نفسها. وقد تلتقط النماذج المناسبة للغة أن معنى الكلمة يتأثر بما حولها، فعبارة «ربحت المباراة» تختلف عن «ربحت جائزة، اضغط هنا لاستلامها». ومع ذلك لا يكون التعلم العميق هو الخيار الأفضل دائماً، فقد يكفي نموذج بسيط أسرع وأرخص إذا كانت المشكلة محدودة والبيانات قليلة.</p>
+<h3>حدود تشبيهها بالدماغ البشري</h3>
+<p>الفكرة مستوحاة من العصبونات الحيوية، لكنها ليست دماغاً:</p>
+<ul>
+<li>العصبون الاصطناعي معادلة رياضية بسيطة، والخلية العصبية أعقد بكثير.</li>
+<li>تحتاج الشبكة غالباً إلى بيانات كثيرة، بينما يتعلم الإنسان أحياناً من أمثلة قليلة.</li>
+<li>لا تملك الشبكة وعياً ولا فهماً بشرياً، بل تتعلم أنماطاً رقمية.</li>
+<li>قد تنخدع الشبكة بتغيير صغير لا يخدع الإنسان.</li>
+<li>يتعلم الإنسان من خبراته المتنوعة في الحياة، أما الشبكة فتتعلم غالباً من البيانات المحددة للمهمة.</li>
+</ul>
+<h3>التحديات</h3>
+<p>تحتاج الشبكات الكبيرة إلى قدرة حاسوبية ووقت وطاقة أكبر من النماذج البسيطة. كما يصعب تفسير سبب قرارها، لأن الحكم ينتج عن تفاعل عدد ضخم من الأوزان، وقد لا نستطيع أن نقول للمستخدم إن رسالته حُجبت بسبب كلمة معينة.</p>
+<h3>دور المبرمج في التصميم والتدريب</h3>
+<p>يختار عدد الطبقات والعصبونات ودوال التنشيط، ويجهز البيانات، ويراقب التدريب، ويختبر النموذج. وينتبه إلى فرط التخصيص، أي أن يحفظ النموذج أمثلة التدريب ثم يضعف أمام رسائل جديدة.</p>
+<p>ومن علامات فرط التخصيص أن يستمر الأداء في التحسن على بيانات التدريب بينما يتراجع على بيانات التحقق. ويمكن معالجته بزيادة البيانات وتنويعها، أو تبسيط الشبكة، أو إيقاف التدريب مبكراً، أو تعطيل بعض العصبونات عشوائياً أثناء التدريب، وتسمى هذه الطريقة Dropout. وقد يستخدم المبرمج أيضاً نموذجاً مدرباً مسبقاً على اللغة ثم يكيفه لمهمة تصنيف البريد، وهذا يقلل الحاجة إلى البدء من الصفر.</p>
+<h3>المصادر</h3>
+<ul>
+<li><a href="https://www.ibm.com/topics/neural-networks">IBM: What is a neural network?</a></li>
+<li><a href="https://www.ibm.com/topics/deep-learning">IBM: What is deep learning?</a></li>
+</ul>
+<p>تاريخ الاطلاع: 5 ديسمبر 2026</p></section><section id="s4"><p class="tag" dir="ltr">05 / Comparison</p><h2>مقارنة النهجين</h2><p class="who">إعداد الطالب 4: مينا</p><h3>دور المبرمج في كل نهج</h3>
+<p>في البرمجة التقليدية مدخلات المبرمج الأساسية هي القواعد، فهو الذي يقرر كيف يُتخذ الحكم. في تعلم الآلة يعتمد على البيانات المسماة، ومهمته تجهيزها واختيار النموذج وتقييمه.</p>
+<p>ويمكن تشبيه الأمر بمعلم يعطي الطالب قائمة تعليمات محفوظة، مقابل معلم يعطيه أمثلة محلولة كثيرة ليستنتج منها الطريقة، ثم يختبره بأسئلة لم يرها. والتشبيه للتقريب فقط، لأن النموذج لا يتعلم كما يتعلم الطالب.</p>
+<h3>جدول المقارنة</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>المعيار</th>
+<th>البرمجة التقليدية</th>
+<th>تعلم الآلة</th>
+<th>المصدر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المهام الرئيسة</td>
+<td>كتابة القواعد وتحديثها</td>
+<td>تجهيز البيانات والتدريب والتقييم</td>
+<td><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>المدخلات</td>
+<td>قواعد يكتبها المبرمج</td>
+<td>بيانات مسماة</td>
+<td><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>الجهد</td>
+<td>أقل في البداية، ويزيد مع تعقد القواعد</td>
+<td>أكبر في تجهيز البيانات، وتحديثه أسهل عادةً</td>
+<td><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google 2</a></td>
+</tr>
+<tr>
+<td>البيانات</td>
+<td>يمكن البدء ببيانات قليلة</td>
+<td>يحتاج بيانات كافية ومتنوعة</td>
+<td><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google 2</a>، <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>الدقة</td>
+<td>محدودة بجودة القواعد</td>
+<td>قد تكون أعلى مع بيانات جيدة، وليست مضمونة</td>
+<td><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>قابلية التفسير</td>
+<td>عالية: نعرف القاعدة التي حجبت الرسالة</td>
+<td>تختلف: النماذج البسيطة أسهل تفسيراً من الشبكات العميقة</td>
+<td><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google 2</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Google 1: Supervised Learning، وGoogle 2: Rules of Machine Learning. تقديرات الجهد والدقة تلخيص عام وليست قياسات.</p>
+<h3>تحليل المعايير</h3>
+<p><strong>من حيث المهام:</strong> في النهج الأول يقضي المبرمج معظم وقته في التفكير في الشروط وكتابتها وتعديلها. وفي النهج الثاني يذهب جزء كبير من الوقت إلى البيانات: جمعها وتنظيفها وتسميتها ومراجعتها، ثم تقييم النتائج.</p>
+<p><strong>من حيث الأخطاء:</strong> إذا أخطأ برنامج القواعد، بحث المبرمج عن القاعدة المسببة وعدلها. وإذا أخطأ النموذج، فعليه أن يدرس أمثلة الخطأ: هل التسمية خاطئة؟ هل هذا النوع من الرسائل غير ممثل في البيانات؟ هل الخصائص غير كافية؟ فالإصلاح هنا غير مباشر في كثير من الأحيان.</p>
+<p><strong>من حيث التحديث:</strong> مع القواعد يكتب المبرمج شرطاً جديداً لكل حيلة جديدة. ومع النموذج يضيف أمثلة حديثة ويعيد التدريب، لكن عليه أن يتأكد من أن النسخة الجديدة لم تصبح أسوأ في حالات كانت تتعامل معها جيداً.</p>
+<p><strong>من حيث التفسير والثقة:</strong> القواعد تعطي سبباً مباشراً يمكن شرحه للمستخدم، أما النموذج المعقد فيعطي احتمالاً قد يصعب تبريره.</p>
+<h3>سيناريوهات تطبيقية</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>الموقف</th>
+<th>النهج المقترح</th>
+<th>السبب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>مدرسة تريد حجب عناوين محددة معروفة</td>
+<td>قواعد صريحة</td>
+<td>الحالة واضحة ولا تحتاج إلى تعلم</td>
+</tr>
+<tr>
+<td>خدمة بريد تستقبل أنماطاً كثيرة ومتغيرة</td>
+<td>تعلم الآلة</td>
+<td>يصعب حصر الأنماط يدوياً</td>
+</tr>
+<tr>
+<td>مشروع جديد ليس لديه رسائل مسماة</td>
+<td>قواعد في البداية</td>
+<td>يمكن جمع البيانات تدريجياً ثم تدريب نموذج</td>
+</tr>
+<tr>
+<td>مؤسسة تريد دقة جيدة مع تحكم في حالات حساسة</td>
+<td>نهج مختلط</td>
+<td>القواعد للمؤكد والنموذج للبقية</td>
+</tr>
+</tbody>
+</table></div>
+<h3>مثال على النهج المختلط</h3>
+<p>يمكن أن يفحص النظام الرسالة أولاً بقواعد مؤكدة: هل المرسل محظور؟ هل المرفق من نوع ممنوع؟ فإذا لم تنطبق أي قاعدة، أرسلها إلى النموذج ليعطي احتمال الإزعاج. وإذا كان الاحتمال مرتفعاً جداً حُولت إلى مجلد المزعج، وإذا كان متوسطاً ظهر تنبيه للمستخدم دون حذف الرسالة. كما يمكن للمستخدم أن يصحح التصنيف، فتفيد هذه التصحيحات في تحسين النظام بعد مراجعتها.</p>
+<p>ويقرر المبرمج مع أصحاب المشروع قيمة الحد الذي تُحجب عنده الرسالة. فالحد المنخفض يمسك رسائل مزعجة أكثر لكنه يحجب سليمة أكثر، والحد المرتفع يفعل العكس. وهذا قرار بشري يعتمد على ما نعتبره الخطأ الأخطر.</p>
+<h3>الاستنتاج</h3>
+<p>لا يوجد نهج أفضل دائماً. القواعد مناسبة للحالات الواضحة أو عند قلة البيانات، وتعلم الآلة أنسب عندما تتعدد الأنماط وتتغير. ويمكن الجمع بينهما: قواعد للحالات المؤكدة ونموذج لبقية الرسائل.</p>
+<h3>استطلاع رأي قصير (اختياري، مكمّل فقط)</h3>
+<ol>
+<li>هل تستخدم أدوات الذكاء الاصطناعي التوليدي؟</li>
+<li>في أي مهمة تستخدمها أكثر؟</li>
+<li>هل تتحقق من إجاباتها؟ دائماً / أحياناً / أبداً</li>
+<li>هل أعطتك يوماً معلومة خاطئة؟</li>
+</ol>
+<p>النتائج: تُضاف بعد إجراء الاستطلاع فعلاً.</p>
+<h3>المصادر</h3>
+<ul>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google for Developers: Supervised Learning</a></li>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google for Developers: Rules of Machine Learning</a></li>
+</ul>
+<p>تاريخ الاطلاع: 5 ديسمبر 2026</p></section><section id="s5"><p class="tag" dir="ltr">06 / Generative AI</p><h2>الذكاء الاصطناعي التوليدي</h2><p class="who">إعداد الطالب 5: عبدالرحمن</p><h3>ما الذكاء الاصطناعي التوليدي</h3>
+<p>الذكاء الاصطناعي التوليدي ينتج محتوى جديداً مثل النصوص والصور والشيفرة. وهو يختلف في هدفه عن نموذج التصنيف: فنموذج التصنيف يستقبل رسالة ويقرر هل هي مزعجة، أما النموذج التوليدي فيستطيع كتابة رسالة جديدة، أو تلخيص رسالة طويلة، أو اقتراح رد عليها. ويمكن أيضاً أن يُطلب من النموذج اللغوي تصنيف رسالة، لكن ذلك قد يكون أبطأ وأعلى تكلفة من نموذج صغير متخصص.</p>
+<p>تتعلم النماذج اللغوية الكبيرة من كميات ضخمة من النصوص، ثم تولد الرد جزءاً بعد جزء، معتمدةً على ما هو مرجح في سياق الطلب.</p>
+<h3>إلى أي مدى يتغير دور المبرمج</h3>
+<p>مع الذكاء الاصطناعي التوليدي يستطيع المبرمج أن يصف المطلوب بلغة طبيعية فيحصل على مسودة شيفرة. يتحول جزء من دوره من كتابة كل سطر إلى صياغة الطلب بدقة، ومراجعة الناتج، واختباره، ودمجه. أما فهم المشكلة وتحمل مسؤولية صحة البرنامج وأمانه فيبقيان عليه.</p>
+<h3>أهمية صياغة الطلب</h3>
+<p>الطلب العام مثل «اكتب برنامجاً يكشف البريد المزعج» قد ينتج شيفرة لا تناسب المشروع. أما الطلب الأوضح فيحدد لغة البرمجة، وشكل البيانات، ولغة الرسائل، والمقاييس المطلوبة، وما يجب تجنبه. مثال: «اكتب بلغة Python دالة تستقبل نص رسالة عربية وتعيد احتمال أن تكون مزعجة، واستخدم بيانات مسماة من ملف CSV، وافصل بيانات الاختبار، واحسب الاستدعاء ودقة الإنذار». ومع ذلك فالطلب الجيد لا يضمن صحة الناتج.</p>
+<h3>كيف يساعد في مشروع البريد المزعج</h3>
+<ul>
+<li>اقتراح هيكل أولي للبرنامج.</li>
+<li>شرح خطأ ظهر أثناء التشغيل.</li>
+<li>كتابة حالات اختبار إضافية.</li>
+<li>توليد أمثلة رسائل تجريبية، مع الانتباه إلى أنها قد لا تشبه الرسائل الحقيقية.</li>
+<li>تحسين توثيق الشيفرة.</li>
+</ul>
+<p>وفي المقابل يمكن أن يستغل المحتالون هذه الأدوات في كتابة رسائل أكثر إقناعاً وخالية من الأخطاء الإملائية، فلا تعود الأخطاء اللغوية وحدها علامة كافية على الاحتيال.</p>
+<h3>مشكلة الهلوسة</h3>
+<p>الهلوسة أن ينتج النموذج كلاماً يبدو مقنعاً وهو خاطئ أو مختلق، مثل مصدر لا وجود له. وسببها أن النموذج يتوقع ما هو مرجح حسب الأنماط ولا يتأكد من الحقيقة، ويزيدها نقص بيانات التدريب أو أخطاؤها. يمكن تقليلها، لكن لا يمكن ضمان منعها تماماً.</p>
+<p>مثال افتراضي: يقترح المساعد استدعاء دالة غير موجودة في المكتبة، فيظهر الخطأ عند التشغيل.</p>
+<p>والأخطر من ذلك الأخطاء التي لا تظهر عند التشغيل، مثل شيفرة تعمل دون رسالة خطأ لكنها تحسب المقياس بطريقة غير صحيحة، أو تختبر النموذج على البيانات نفسها التي تدرب عليها، فتظهر دقة عالية مضللة.</p>
+<h3>مخاطر أخرى</h3>
+<ul>
+<li><strong>الخصوصية:</strong> إرسال رسائل حقيقية تحتوي على بيانات شخصية إلى أداة خارجية دون إذن.</li>
+<li><strong>الأمان:</strong> قبول شيفرة فيها ثغرة، أو كتابة مفاتيح سرية داخلها.</li>
+<li><strong>التحيز:</strong> قد تعكس المخرجات انحيازات موجودة في بيانات التدريب.</li>
+<li><strong>الاعتماد الزائد:</strong> نسخ الناتج دون فهمه يجعل إصلاحه صعباً لاحقاً.</li>
+<li><strong>الحقوق:</strong> الحاجة إلى معرفة شروط استخدام الأداة وما تنتجه.</li>
+</ul>
+<h3>طرق فحص المخرجات والتحقق منها</h3>
+<ul>
+<li>تشغيل الشيفرة واختبارها بحالات عادية وحالات حدّية</li>
+<li>مراجعة التوثيق الرسمي للدوال والمكتبات</li>
+<li>فتح كل مصدر يذكره النموذج والتأكد من وجوده ومحتواه</li>
+<li>ربط النموذج بمصادر موثوقة يسترجع منها (RAG)</li>
+<li>مراجعة بشرية، خصوصاً في القرارات المهمة</li>
+</ul>
+<h3>أمثلة على حالات الاختبار</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>ما الذي نتأكد منه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>رسالة فارغة</td>
+<td>ألا يتوقف البرنامج</td>
+</tr>
+<tr>
+<td>رسالة طويلة جداً</td>
+<td>أن يعالجها في وقت مقبول</td>
+</tr>
+<tr>
+<td>رسالة بالعربية والإنجليزية معاً</td>
+<td>أن يتعامل مع النص المختلط</td>
+</tr>
+<tr>
+<td>رسالة سليمة تحتوي على كلمة «جائزة»</td>
+<td>ألا تُحجب لمجرد وجود الكلمة</td>
+</tr>
+<tr>
+<td>رسالة احتيال بأسلوب رسمي</td>
+<td>هل يكشفها رغم غياب العلامات التقليدية</td>
+</tr>
+</tbody>
+</table></div>
+<h3>خلاصة تجيب عن السؤال الرئيس</h3>
+<p>يختلف الدور اختلافاً كبيراً في طريقة الحل: من كتابة القواعد إلى إعداد بيانات يتعلم منها النموذج. ومع الذكاء الاصطناعي التوليدي تزداد أهمية المراجعة والتحقق. لكن مسؤولية المبرمج عن فهم المشكلة وصحة النتيجة لا تتغير.</p>
+<h3>المصادر</h3>
+<ul>
+<li><a href="https://www.ibm.com/think/topics/ai-hallucinations">IBM: What are AI hallucinations?</a></li>
+</ul>
+<p>تاريخ الاطلاع: 5 ديسمبر 2026</p></section><section id="answer"><p class="tag" dir="ltr">07 / Team Answer</p><h2>الإجابة المشتركة للفريق</h2>
+<h3>تجميع النتائج</h3>
+<p>أجاب كل طالب عن جزء من السؤال الرئيس: الطالب (1) وضّح أن البرمجة التقليدية تعتمد على قواعد يكتبها المبرمج، وأن عيبها سهولة التحايل وصعوبة الصيانة. والطالب (2) بيّن أن تعلم الآلة ينقل العمل إلى جمع البيانات وتسميتها وتقييم النموذج. والطالب (3) شرح كيف تتعلم الشبكات العميقة الأنماط وما حدودها. والطالب (4) قارن بين النهجين واقترح النهج المختلط. والطالب (5) بيّن أثر الذكاء الاصطناعي التوليدي ومخاطر الهلوسة وضرورة التحقق.</p>
+<h3>أهم 3 اكتشافات</h3>
+<ul>
+<li>الدور ينتقل من كتابة القرار إلى تعليم النموذج كيف يتخذه. <em>الدليل: جدول المقارنة في القسم 5.</em></li>
+<li>الدقة العامة وحدها لا تكفي للحكم على النموذج. <em>الدليل: مثال النموذج الذي يصنف كل الرسائل سليمة فيحقق 80% دون كشف أي رسالة مزعجة (القسم 3).</em></li>
+<li>الأداة التوليدية تسرّع العمل لكن المسؤولية تبقى على المبرمج. <em>الدليل: خطر الهلوسة والأخطاء التي لا تظهر عند التشغيل (القسم 6).</em></li>
+</ul>
+<h3>أهم التوصيات والتحديات</h3>
+<ul>
+<li><strong>التوصيات:</strong> اختيار النهج حسب المشكلة والبيانات، والبدء بالحل الأبسط، وقياس الأداء بأكثر من مقياس، واختبار أي ناتج توليدي قبل اعتماده.</li>
+<li><strong>التحديات:</strong> الأرقام والشيفرات في البحث مبسطة للشرح وليست نتائج تجارب فعلية، والاستطلاع المقترح لم يُنفّذ بعد، وصغر حجم المصادر المستخدمة.</li>
+</ul></section>
+<section id="conclusion"><p class="tag" dir="ltr">08 / Conclusion</p><h2>الخلاصة والتوصيات</h2><p>ينتقل دور المبرمج من تحديد القواعد بنفسه إلى توفير بيانات جيدة وتدريب النموذج وتقييمه. ومع الأدوات التوليدية يصبح التحقق من المخرجات جزءاً أساسياً من عمله.</p>
+<p>وللإجابة عن سؤال البحث نقول إن الاختلاف كبير في مصدر قاعدة الحكم: ففي البرمجة التقليدية يكتبها المبرمج صراحةً، وفي تعلم الآلة يستنتجها النموذج من الأمثلة. لكن الاختلاف ليس كاملاً، ففي النهجين يحتاج المبرمج إلى فهم المشكلة، وتحليل الأمثلة، واختبار النتائج، ومعالجة الأخطاء، وحماية خصوصية المستخدمين. كما يظل قراره مؤثراً في تعلم الآلة، لأنه يشارك في اختيار البيانات والمقاييس وحد الحجب.</p>
+<p><strong>توصياتنا:</strong></p>
+<ul>
+<li>اختيار الطريقة حسب المشكلة والبيانات المتاحة</li>
+<li>البدء بالحل الأبسط، ثم الانتقال إلى الأعقد عند الحاجة</li>
+<li>العناية بصحة البيانات وتنوعها</li>
+<li>قياس الأداء بأكثر من مقياس، وعدم الاكتفاء بالدقة العامة</li>
+<li>إتاحة تصحيح التصنيف للمستخدم</li>
+<li>حماية البيانات الشخصية الموجودة في الرسائل</li>
+<li>عدم اعتماد أي ناتج توليدي قبل اختباره</li>
+</ul>
+<h3>أسئلة للبحث المستقبلي</h3>
+<ul>
+<li>كيف يتغير أداء النموذج على الرسائل العربية واللهجات المختلفة؟</li>
+<li>ما الفرق العملي في الأداء والتكلفة بين نموذج بسيط وشبكة عميقة على البيانات نفسها؟</li>
+<li>كيف يمكن شرح قرار الحجب للمستخدم بطريقة مفهومة؟</li>
+</ul></section><section id="refs"><p class="tag" dir="ltr">09 / References</p><h2>المراجع</h2><ul>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google for Developers: Supervised Learning</a></li>
+<li><a href="https://cloud.google.com/discover/what-is-supervised-learning">Google Cloud: What is supervised learning?</a></li>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google for Developers: Rules of Machine Learning</a></li>
+<li><a href="https://www.ibm.com/topics/neural-networks">IBM: What is a neural network?</a></li>
+<li><a href="https://www.ibm.com/topics/deep-learning">IBM: What is deep learning?</a></li>
+<li><a href="https://www.ibm.com/think/topics/ai-hallucinations">IBM: What are AI hallucinations?</a></li>
+</ul></section><section id="ai"><p class="tag" dir="ltr">10 / AI Disclosure</p><h2>نموذج الإفصاح عن استخدام الذكاء الاصطناعي</h2>
+<div class="scroll"><table><thead><tr><th>الأداة المستخدمة</th><th>في أي جزء؟</th><th>كيف استُخدمت؟</th></tr></thead><tbody>
+<tr><td>Claude</td><td>هيكل الموقع ومسودة المحتوى</td><td>اقتراح التنظيم وكتابة مسودة أولى تحتاج إلى مراجعة الفريق والتحقق من المصادر</td></tr>
+<tr><td>[اسم الأداة إن وُجدت]</td><td>[الجزء]</td><td>[كيف استُخدمت؟]</td></tr>
+</tbody></table></div>
+<p>يكمل الفريق باقي الصفوف بصدق، ويكتب أي أداة استخدمها أي عضو.</p></section>
+<section id="appendix"><p class="tag" dir="ltr">11 / Appendices</p><h2>الملاحق</h2>
+<ul>
+<li>ملحق (1): <a href="#s1">شيفرة القواعد المبسطة</a> (الطالب 1).</li>
+<li>ملحق (2): <a href="#s2">جدول حساب مقاييس النموذج</a> (الطالب 2).</li>
+<li>ملحق (3): <a href="#s4">نموذج الاستطلاع القصير</a> (الطالب 4).</li>
+<li>ملحق (4): استمارات متابعة الجلسات: [يضيفها الفريق].</li>
+</ul></section>
+<section id="team"><h2>فريق البحث</h2><div class="scroll"><table><thead><tr><th>م</th><th>اسم الطالب</th><th>القسم / المنتج</th><th>الدور داخل الفريق</th></tr></thead><tbody>
+<tr><td>1</td><td>محمد</td><td>الذكاء الاصطناعي والبرمجة التقليدية</td><td>مسؤول التنفيذ البرمجي</td></tr>
+<tr><td>2</td><td>يس</td><td>تعلم الآلة</td><td>مسؤول البيانات والمقاييس</td></tr>
+<tr><td>3</td><td>دانيال</td><td>التعلم العميق</td><td>مسؤول الشرح التقني</td></tr>
+<tr><td>4</td><td>مينا</td><td>مقارنة النهجين</td><td>منسق الفريق وتجميع التقرير</td></tr>
+<tr><td>5</td><td>عبدالرحمن</td><td>الذكاء الاصطناعي التوليدي</td><td>مسؤول التحقق والمخاطر</td></tr>
+</tbody></table></div><p>اتفق الفريق على أن يعمل كل طالب على قسمه باستقلال، مع اجتماع قصير بعد كل جلسة لمراجعة ما تم وتسجيل التعديلات.</p><div class="grid"><div class="card"><span class="av">1</span><strong>محمد</strong><small>الذكاء الاصطناعي والبرمجة</small></div><div class="card"><span class="av">2</span><strong>يس</strong><small>تعلم الآلة</small></div><div class="card"><span class="av">3</span><strong>دانيال</strong><small>التعلم العميق</small></div><div class="card"><span class="av">4</span><strong>مينا</strong><small>مقارنة النهجين</small></div><div class="card"><span class="av">5</span><strong>عبدالرحمن</strong><small>الذكاء التوليدي</small></div></div></section>
+</main>
+<footer class="wrap">أُعد هيكل الموقع ومسودة محتواه بمساعدة الذكاء الاصطناعي (Claude). · <a href="#home">العودة للأعلى ↑</a></footer>
+</div>
+<div dir="ltr" lang="en" id="en-home" hidden><header><nav class="wrap"><button class="lang" type="button" lang="ar">العربية</button><button class="pdfbtn deckbtn" type="button" onclick="openDeck()">▶ Slideshow</button><button class="pdfbtn" type="button" onclick="savePDF()" title="In the print dialog choose: Save as PDF">Download PDF ⬇</button><a href="#en-home">Home</a><a href="#en-contents">Index</a><a href="#en-s1">AI</a><a href="#en-s2">ML</a><a href="#en-s3">DL</a><a href="#en-s4">Compare</a><a href="#en-s5">GenAI</a><a href="#en-refs">References</a></nav></header>
+<main class="wrap"><div class="hero"><div class="ailogo" role="img" aria-label="AI"><span>AI</span></div><p class="tag">Spam or not spam?</p><h1>To what extent does the programmer's role in writing explicit rules differ from the role in training a machine learning model to classify spam?</h1><a class="btn" href="#en-intro">Enter the portal</a></div>
+<section id="en-contents"><h2>Research index</h2><div class="grid"><a class="card" href="#en-intro"><span>01</span><strong>Introduction</strong></a><a class="card" href="#en-s1"><span>02</span><strong>Artificial Intelligence and Traditional Programming</strong></a><a class="card" href="#en-s2"><span>03</span><strong>Machine Learning</strong></a><a class="card" href="#en-s3"><span>04</span><strong>Deep Learning</strong></a><a class="card" href="#en-s4"><span>05</span><strong>Comparing the Two Approaches</strong></a><a class="card" href="#en-s5"><span>06</span><strong>Generative AI</strong></a><a class="card" href="#en-answer"><span>07</span><strong>Shared Team Answer</strong></a><a class="card" href="#en-conclusion"><span>08</span><strong>Conclusion and Recommendations</strong></a><a class="card" href="#en-refs"><span>09</span><strong>References</strong></a><a class="card" href="#en-ai"><span>10</span><strong>AI Use Disclosure</strong></a><a class="card" href="#en-appendix"><span>11</span><strong>Appendices</strong></a></div></section><section id="en-intro"><p class="tag">01</p><h2>Introduction</h2><h2>Team introduction</h2>
+<p>Email has become a basic way to communicate in study, work and daily transactions. We receive school or university notices, bank messages, purchase confirmations and messages from friends. Alongside these useful messages come messages we never asked for: some are repeated adverts, some are scams that try to steal passwords or financial data, and some carry harmful links or attachments. This is what we call spam.</p>
+<p>We chose spam because every email user knows the problem, and it can be solved in more than one way, which shows the differences between AI techniques and the programmer's role in each. It is also a changing problem, because spammers change their methods whenever they find their messages are being blocked. Building a solution once and leaving it is not enough; it needs follow-up and updates.</p>
+<p>Mistakes also have a cost in both directions. If a scam reaches the inbox, the user may fall victim to it. If a legitimate message is blocked, the user may miss an important appointment or a job opportunity. This example therefore helps us think about what a "good system" means and about the responsibility of whoever designs it.</p>
+<h3>Objectives</h3>
+<ul>
+<li>Understand the concept of artificial intelligence and its main branches.</li>
+<li>Explain how the problem is solved with traditional programming and with machine learning.</li>
+<li>Understand the general idea of neural networks and deep learning, and their limits.</li>
+<li>Compare the programmer's role in each approach: tasks, inputs and effort.</li>
+<li>Discuss the effect of generative AI on the programmer's work and the risk of relying on it without checking.</li>
+</ul>
+<h3>Sub-questions</h3>
+<ol>
+<li>What does the programmer write, and what does the model learn from data?</li>
+<li>How does data quality affect classification accuracy?</li>
+<li>When are explicit rules enough, and when do we need a learned model?</li>
+<li>What changes when the programmer uses a generative tool to write code?</li>
+</ol>
+<h3>Method</h3>
+<p>We read published educational and technical sources, then divided the topic into five sections, one per student. We used a single example, spam, in all sections to make comparison easy. The code and numerical examples are simplified for explanation and are not results of experiments we ran.</p></section><section id="en-s1"><p class="tag">02</p><h2>Artificial Intelligence and Traditional Programming</h2><p class="who">Prepared by student 1: Mohamed</p><h3>What is artificial intelligence?</h3>
+<p>Artificial intelligence (AI) is a field concerned with building systems that perform tasks that usually need human intelligence, such as understanding language, recognising images and making decisions. It is the widest umbrella: inside it is machine learning, inside machine learning is deep learning, and most modern generative AI is built on deep learning.</p>
+<div class="nest">Artificial Intelligence <b>AI</b><div>Machine Learning <b>ML</b><div>Deep Learning <b>DL</b><div>Generative AI <b>GenAI</b></div></div></div></div>
+<p>You can picture this as nested circles. Not every AI system learns from data, since some rely on rules and knowledge written by experts. Not every machine learning model is a deep network, since simpler methods work well on many problems.</p>
+<h3>AI around us</h3>
+<p>We use AI applications often, sometimes without noticing: next-word suggestions on the phone keyboard, face unlock, video recommendations, machine translation, arrival-time estimates in map apps, and email classification. These systems specialise in particular tasks. A system that classifies email cannot drive a car, and it does not understand the world as a person does.</p>
+<h3>Traditional programming: the basic idea</h3>
+<p>In traditional programming the programmer writes precise instructions that determine what the computer does in each case. In short: data and rules go into the program, and results come out. The programmer is the source of knowledge and the computer only carries out what was written. If a case appears that the programmer did not think of, the program follows the existing rules even if the result is unsuitable.</p>
+<p>This style is excellent for problems with clear rules, such as totalling an invoice, checking that a password has a certain number of characters, or sorting student names alphabetically.</p>
+<h3>Solving spam with explicit rules</h3>
+<p>In traditional programming the programmer thinks of the signs of spam and writes them as conditions the computer follows literally. A simplified example:</p>
+<pre><code>if sender in blocked_list:
+    result = &quot;spam&quot;
+elif &quot;free prize&quot; in message.lower():
+    result = &quot;spam&quot;
+else:
+    result = &quot;not spam&quot;
+</code></pre>
+<p>The program first checks whether the sender is on the blocked list; if so, the message is spam. If not, it looks for the phrase "free prize" after converting the text to lowercase, so capital letters do not matter. If neither condition holds, the message is treated as legitimate.</p>
+<p>This method is clear and easy to explain, but a spammer can get around it by writing the word differently, so the programmer must keep adding rules.</p>
+<h3>Improving the rules with scores</h3>
+<p>Instead of judging by one sign, each sign can be given points and the total compared with a threshold:</p>
+<pre><code>score = 0
+if &quot;free&quot; in message.lower():
+    score += 2
+if &quot;urgent&quot; in message.lower():
+    score += 2
+if link_count &gt; 3:
+    score += 3
+if sender in contacts:
+    score -= 5
+
+result = &quot;spam&quot; if score &gt;= 4 else &quot;not spam&quot;
+</code></pre>
+<p>Now one word is not enough to judge a message, and a friend's message is less likely to be blocked just because it contains "free". Still, the programmer chooses the words, their points and the threshold. If those choices are poor, the program will not correct them by itself.</p>
+<h3>Examples of evasion</h3>
+<ul>
+<li>Writing a word with spaces between letters, such as "f r e e".</li>
+<li>Replacing a letter with a number, such as "pr1ze".</li>
+<li>Putting the text inside an image so a text condition cannot read it.</li>
+<li>Changing the sender address every time to get past the block list.</li>
+<li>Writing in a formal style that looks like an institution's message.</li>
+</ul>
+<p>Each trick needs a new rule. With many rules the program becomes hard to understand and maintain, and an old rule may conflict with a new one.</p>
+<h3>The programmer's tasks</h3>
+<ul>
+<li>Analysing spam examples and extracting their signs</li>
+<li>Writing the rules in code</li>
+<li>Testing the program on varied messages</li>
+<li>Handling errors: a legitimate message blocked, or spam let through</li>
+<li>Updating the rules as spammers change their methods</li>
+<li>Documenting the reason for each rule so it is easy to change later</li>
+</ul>
+<h3>Steps</h3>
+<ol>
+<li>Study examples of spam</li>
+<li>Write explicit rules</li>
+<li>Test the program</li>
+<li>Adjust the rules and test again</li>
+</ol>
+<h3>Advantages and disadvantages</h3>
+<p>It can be started quickly without collecting much data, the reason for each decision is known, and changing a specific rule is easy. However, it depends on the programmer's ability to foresee cases, it is hard to extend when patterns and languages multiply, and it needs constant manual follow-up.</p>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google for Developers: Rules of Machine Learning</a></li>
+</ul>
+<p>Accessed: 5 December 2026</p></section><section id="en-s2"><p class="tag">03</p><h2>Machine Learning</h2><p class="who">Prepared by student 2: Yassen</p><h3>Machine learning</h3>
+<p>Machine learning is a branch of AI in which a model infers patterns from data, instead of the programmer writing every rule.</p>
+<p>The difference from traditional programming can be summed up this way: in traditional programming we give the computer data and rules to produce results; in supervised learning we give it data and the correct results so it learns a model linking them, then use that model on new data. The programmer has not disappeared. The work has moved from writing the decision rules to preparing the conditions in which a model learns suitable ones.</p>
+<h3>Key terms</h3>
+<ul>
+<li><strong>Example:</strong> one unit of data, such as one email.</li>
+<li><strong>Feature:</strong> information describing the example, such as the number of links, a certain word, or the sender address.</li>
+<li><strong>Label:</strong> the correct answer for the example, here "spam" or "not spam".</li>
+<li><strong>Model:</strong> the product of training, used to predict labels of new examples.</li>
+<li><strong>Training:</strong> adjusting the model using the examples.</li>
+</ul>
+<h3>Supervised and unsupervised learning</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Supervised</th>
+<th>Unsupervised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Labelled: each example has a correct answer</td>
+<td>Unlabelled</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Predict labels of new examples</td>
+<td>Discover groups or patterns</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Classify a message as spam or legitimate</td>
+<td>Group similar messages</td>
+</tr>
+</tbody>
+</table></div>
+<p>Spam classification is a well-known example of supervised learning, because we know the two classes in advance. Unsupervised learning may help discover a group of similar messages sent to many users, alerting the team to a new scam campaign. The model does not say by itself that the group is spam; someone must examine and interpret it.</p>
+<p>There are other types too, such as reinforcement learning, where a system learns from rewards and penalties for its actions, used for example in some games and robots.</p>
+<h3>The programmer's role in training a spam classifier</h3>
+<ul>
+<li><strong>Collecting data:</strong> many varied spam and legitimate messages.</li>
+<li><strong>Cleaning:</strong> removing duplicated or damaged messages and unifying the format.</li>
+<li><strong>Labelling:</strong> marking each message "spam" or "not spam" and reviewing the labels.</li>
+<li><strong>Representation:</strong> turning message text into numbers the model can use.</li>
+<li><strong>Splitting:</strong> separate parts for training, validation and final testing.</li>
+<li><strong>Training:</strong> the model predicts a label, compares it with the correct one, adjusts itself to reduce error, and repeats.</li>
+<li><strong>Testing:</strong> trying it on unseen messages with labels hidden, then comparing.</li>
+<li><strong>Monitoring:</strong> watching performance after launch and retraining when spam methods change.</li>
+</ul>
+<h3>How a message becomes numbers</h3>
+<p>A simple way to represent text is to fix a list of words and count how often each appears. If the list is "prize, meeting, link" and a message contains "prize" twice and "link" once, it becomes 2, 0, 1. The model learns which numeric patterns go with spam. This simple method ignores word order; newer methods take context into account.</p>
+<h3>Effect of labelled data quality on accuracy</h3>
+<p>The model learns what we give it. If legitimate messages are wrongly labelled as spam, it learns that mistake and blocks important messages. If all spam examples are about prizes, it may fail to detect bank fraud. Accuracy needs data that is correctly labelled, large and varied together.</p>
+<p>People may also label differently: one sees an advertising newsletter as spam, another finds it useful, so clear labelling instructions help. If the training data is only English, the model may be much weaker on Arabic messages. Privacy must be respected: emails may contain personal information, so they must not be used without permission, and sensitive data should be removed.</p>
+<h3>Measuring success</h3>
+<p>A made-up illustration: we test a model on 1000 messages, 200 spam and 800 legitimate. It catches 180 spam, misses 20, and marks 40 legitimate messages as spam.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Meaning</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>Share of all correct classifications</td>
+<td>(180 + 760) ÷ 1000 = 94%</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>How many blocked messages were really spam</td>
+<td>180 ÷ 220 ≈ 82%</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>How much of the spam was caught</td>
+<td>180 ÷ 200 = 90%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Accuracy alone is not enough. A model that marked everything as legitimate would score 80% here while catching no spam at all. The programmer chooses measures that match how serious each kind of error is.</p>
+<h3>Steps</h3>
+<ol>
+<li>Collect messages</li>
+<li>Label them: spam or legitimate</li>
+<li>Train the model</li>
+<li>Test on new messages and improve the data if results are weak</li>
+</ol>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google for Developers: Supervised Learning</a></li>
+<li><a href="https://cloud.google.com/discover/what-is-supervised-learning">Google Cloud: What is supervised learning?</a></li>
+</ul>
+<p>Accessed: 5 December 2026</p></section><section id="en-s3"><p class="tag">04</p><h2>Deep Learning</h2><p class="who">Prepared by student 3: Daniel</p><h3>Artificial neural networks</h3>
+<p>Deep learning is a type of machine learning that uses neural networks with many layers. The network is made of computing units called neurons, and each connection has a weight that sets how much influence it has. The input layer receives the message features, hidden layers transform them step by step, and the output layer gives the result, such as the probability that the message is spam.</p>
+<p>"Deep" refers to the many layers between input and output. It does not mean the system understands things deeply as a person does.</p>
+<h3>Inside a neuron</h3>
+<p>A neuron receives values, multiplies each by its weight, adds the results plus a value called the bias, then passes the sum through an activation function. A common one, ReLU, turns negative values into zero and keeps positive ones. Another, Sigmoid, turns any number into a value between zero and one, which suits a probability. Activation functions let the network learn complex relationships that a straight line cannot represent.</p>
+<h3>A simple calculation</h3>
+<p>Suppose a neuron receives two features: a suspicious link (value 1) and the sender being in contacts (value 1). Let the first weight be 3, the second -4, and the bias zero. The sum is 3 - 4 = -1: knowing the sender reduced the effect of the suspicious link. We chose these numbers for explanation; in a real network training learns the weights.</p>
+<h3>Network layers</h3>
+<ol class="flow"><li><b>Input</b>Message words</li><li><b>Hidden 1</b>Simple patterns</li><li><b>Hidden 2</b>Complex patterns</li><li><b>Output</b>Spam probability</li></ol>
+<p>A simplified drawing: each neuron usually connects to neurons in the next layer. The hidden layer names are only for illustration.</p>
+<h3>How the network trains</h3>
+<ol>
+<li>Pass data forward and produce a prediction</li>
+<li>Calculate the error</li>
+<li>Backpropagation: find each weight's share of the error</li>
+<li>Adjust the weights and repeat</li>
+</ol>
+<p>Weights usually start as small random values, so early predictions are poor. A loss function measures the gap between prediction and correct answer, and backpropagation finds the direction each weight should change. The learning rate sets the step size: too large may overshoot a good solution, too small makes training slow. One full pass over the training data is an epoch, and training usually needs several.</p>
+<h3>Why use deep learning with text?</h3>
+<p>In simple methods the programmer usually picks features by hand, such as the number of links or exclamation marks. Deep networks can learn useful features from the data. Suitable language models can capture that a word's meaning depends on its surroundings: "you won the match" differs from "you won a prize, click here to claim it". Deep learning is not always the best choice; a simpler, faster, cheaper model may be enough when the problem is limited and data is small.</p>
+<h3>Limits of the brain comparison</h3>
+<p>The idea was inspired by biological neurons, but a network is not a brain:</p>
+<ul>
+<li>An artificial neuron is a simple equation; a nerve cell is far more complex.</li>
+<li>Networks usually need much data, while people sometimes learn from few examples.</li>
+<li>A network has no awareness or human understanding; it learns numeric patterns.</li>
+<li>A network may be fooled by a small change that would not fool a person.</li>
+<li>People learn from varied life experience; a network usually learns from task data.</li>
+</ul>
+<h3>Challenges</h3>
+<p>Large networks need more computing power, time and energy than simple models. Their decisions are also hard to explain, because they result from a huge number of weights, so we may not be able to tell a user that a message was blocked because of a certain word.</p>
+<h3>The programmer's role in design and training</h3>
+<p>The programmer chooses the number of layers and neurons and the activation functions, prepares data, monitors training and tests the model, and watches for overfitting: the model memorises training examples and then does poorly on new messages.</p>
+<p>A sign of overfitting is that performance keeps improving on training data while it falls on validation data. Remedies include more varied data, a simpler network, early stopping, or randomly switching off some neurons during training (Dropout). The programmer may also adapt a pre-trained language model to spam classification, which avoids starting from zero.</p>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.ibm.com/topics/neural-networks">IBM: What is a neural network?</a></li>
+<li><a href="https://www.ibm.com/topics/deep-learning">IBM: What is deep learning?</a></li>
+</ul>
+<p>Accessed: 5 December 2026</p></section><section id="en-s4"><p class="tag">05</p><h2>Comparing the Two Approaches</h2><p class="who">Prepared by student 4: Mina</p><h3>The programmer's role in each</h3>
+<p>In traditional programming the programmer's main input is the rules, so the programmer decides how judgments are made. In machine learning the work depends on labelled data: preparing it, choosing a model and evaluating it.</p>
+<p>It is like a teacher who gives a student a list of instructions to memorise, versus one who gives many solved examples to infer the method from and then tests with unseen questions. This is only an approximation, since a model does not learn as a student does.</p>
+<h3>Comparison table</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Traditional programming</th>
+<th>Machine learning</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main tasks</td>
+<td>Writing and updating rules</td>
+<td>Preparing data, training, evaluating</td>
+<td><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td>Rules written by the programmer</td>
+<td>Labelled data</td>
+<td><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>Effort</td>
+<td>Less at first, grows with rule complexity</td>
+<td>More for data, updating usually easier</td>
+<td><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google 2</a></td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Can start with little</td>
+<td>Needs enough varied data</td>
+<td><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google 2</a>, <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>Limited by rule quality</td>
+<td>May be higher with good data, not guaranteed</td>
+<td><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google 1</a></td>
+</tr>
+<tr>
+<td>Explainability</td>
+<td>High: we know which rule blocked it</td>
+<td>Varies: simple models are easier than deep networks</td>
+<td><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google 2</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Google 1: Supervised Learning. Google 2: Rules of Machine Learning. The effort and accuracy estimates are a general summary, not measurements.</p>
+<h3>Analysis</h3>
+<p><strong>Tasks:</strong> in the first approach most time goes into thinking up, writing and editing conditions. In the second, much of it goes into data (collecting, cleaning, labelling, reviewing) and then evaluating results.</p>
+<p><strong>Errors:</strong> when a rule program fails, the programmer finds the rule and fixes it. When a model fails, the programmer studies the errors: is a label wrong? Is this kind of message missing from the data? Are the features insufficient? The fix is often indirect.</p>
+<p><strong>Updating:</strong> with rules, each new trick needs a new condition. With a model, recent examples are added and it is retrained, but the new version must not be worse on cases handled well before.</p>
+<p><strong>Explanation and trust:</strong> rules give a direct reason that can be told to the user; a complex model gives a probability that may be hard to justify.</p>
+<h3>Scenarios</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Suggested approach</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A school wants to block known addresses</td>
+<td>Explicit rules</td>
+<td>The case is clear and needs no learning</td>
+</tr>
+<tr>
+<td>A mail service gets many changing patterns</td>
+<td>Machine learning</td>
+<td>Patterns are hard to list by hand</td>
+</tr>
+<tr>
+<td>A new project with no labelled messages</td>
+<td>Rules at first</td>
+<td>Data can be collected gradually, then a model trained</td>
+</tr>
+<tr>
+<td>An organisation wants accuracy plus control of sensitive cases</td>
+<td>Hybrid</td>
+<td>Rules for certain cases, a model for the rest</td>
+</tr>
+</tbody>
+</table></div>
+<h3>A hybrid example</h3>
+<p>The system first applies certain rules: is the sender blocked? Is the attachment a forbidden type? If none applies, the message goes to the model, which gives a spam probability. A very high probability sends it to the spam folder; a medium one shows a warning without deleting. Users can correct the classification, and reviewed corrections help improve the system.</p>
+<p>The programmer and the project owners choose the blocking threshold. A low threshold catches more spam but blocks more legitimate mail; a high one does the opposite. This is a human decision about which error is more serious.</p>
+<h3>Conclusion</h3>
+<p>Neither approach is always better. Rules suit clear cases or little data; machine learning suits many changing patterns. They can be combined.</p>
+<h3>Short survey (optional, supplementary)</h3>
+<ol>
+<li>Do you use generative AI tools?</li>
+<li>For which task do you use them most?</li>
+<li>Do you check their answers? Always / Sometimes / Never</li>
+<li>Have they ever given you wrong information?</li>
+</ol>
+<p>Results: to be added after the survey is actually carried out.</p>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google for Developers: Supervised Learning</a></li>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google for Developers: Rules of Machine Learning</a></li>
+</ul>
+<p>Accessed: 5 December 2026</p></section><section id="en-s5"><p class="tag">06</p><h2>Generative AI</h2><p class="who">Prepared by student 5: Abdelrahman</p><h3>What is generative AI?</h3>
+<p>Generative AI produces new content such as text, images and code. Its goal differs from a classification model's: a classifier receives a message and decides whether it is spam, while a generative model can write a new message, summarise a long one or suggest a reply. A language model can also be asked to classify a message, but that may be slower and costlier than a small specialised model.</p>
+<p>Large language models learn from huge amounts of text, then generate a reply piece by piece based on what is likely in the context of the request.</p>
+<h3>How much does the programmer's role change?</h3>
+<p>With generative AI the programmer can describe what is needed in natural language and get a draft of code. Part of the role shifts from writing every line to stating the request precisely, reviewing the output, testing and integrating it. Understanding the problem and being responsible for correctness and security remain with the programmer.</p>
+<h3>Writing a good request</h3>
+<p>A general request such as "write a program that detects spam" may produce unsuitable code. A clearer one states the programming language, data format, message language, required measures and what to avoid. Example: "In Python, write a function that takes the text of an Arabic message and returns the probability that it is spam, uses labelled data from a CSV file, keeps test data separate, and computes recall and precision." Even a good request does not guarantee correct output.</p>
+<h3>How it helps in a spam project</h3>
+<ul>
+<li>Suggesting an initial program structure.</li>
+<li>Explaining a runtime error.</li>
+<li>Writing extra test cases.</li>
+<li>Generating sample messages, remembering they may not resemble real ones.</li>
+<li>Improving code documentation.</li>
+</ul>
+<p>Scammers can also use these tools to write more convincing messages without spelling mistakes, so language errors alone are no longer a sufficient sign of fraud.</p>
+<h3>Hallucination</h3>
+<p>Hallucination is when a model produces text that sounds convincing but is wrong or invented, such as a source that does not exist. The model predicts what is likely from patterns and does not confirm truth, and missing or faulty training data makes it worse. It can be reduced but not guaranteed away.</p>
+<p>A hypothetical example: an assistant suggests calling a function that does not exist in the library, and an error appears at run time.</p>
+<p>More dangerous are errors that do not show at run time, such as code that runs but computes a measure wrongly, or tests the model on its own training data, giving a misleadingly high score.</p>
+<h3>Other risks</h3>
+<ul>
+<li><strong>Privacy:</strong> sending real messages with personal data to an external tool without permission.</li>
+<li><strong>Security:</strong> accepting code with a vulnerability, or writing secret keys in it.</li>
+<li><strong>Bias:</strong> outputs may reflect biases in training data.</li>
+<li><strong>Over-reliance:</strong> copying output without understanding makes later fixing hard.</li>
+<li><strong>Rights:</strong> knowing the tool's terms of use for what it produces.</li>
+</ul>
+<h3>Checking the outputs</h3>
+<ul>
+<li>Run and test the code with normal and edge cases</li>
+<li>Check the official documentation of functions and libraries</li>
+<li>Open every source the model cites and confirm it exists and what it says</li>
+<li>Connect the model to trusted sources it retrieves from (RAG)</li>
+<li>Human review, especially for important decisions</li>
+</ul>
+<h3>Test case examples</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What we check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty message</td>
+<td>The program does not crash</td>
+</tr>
+<tr>
+<td>Very long message</td>
+<td>Processed in acceptable time</td>
+</tr>
+<tr>
+<td>Mixed Arabic and English</td>
+<td>Mixed text is handled</td>
+</tr>
+<tr>
+<td>Legitimate message containing "prize"</td>
+<td>Not blocked just for that word</td>
+</tr>
+<tr>
+<td>Formally written scam</td>
+<td>Is it caught without the usual signs?</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Answer to the main question</h3>
+<p>The role differs greatly in how the problem is solved: from writing rules to preparing data a model learns from. With generative AI, review and verification matter more. The programmer's responsibility for understanding the problem and for correct results does not change.</p>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.ibm.com/think/topics/ai-hallucinations">IBM: What are AI hallucinations?</a></li>
+</ul>
+<p>Accessed: 5 December 2026</p></section><section id="en-answer"><p class="tag">07</p><h2>Shared Team Answer</h2>
+<h3>Putting the results together</h3>
+<p>Each student answered part of the main question. Student 1 showed that traditional programming relies on rules the programmer writes, and that its weaknesses are easy evasion and hard maintenance. Student 2 showed that machine learning moves the work to collecting and labelling data and evaluating the model. Student 3 explained how deep networks learn patterns and where their limits lie. Student 4 compared the two approaches and proposed a hybrid. Student 5 showed the effect of generative AI, the risk of hallucination and the need to verify.</p>
+<h3>Top 3 discoveries</h3>
+<ul>
+<li>The role moves from writing the decision to teaching the model how to make it. <em>Evidence: the comparison table in section 5.</em></li>
+<li>Overall accuracy alone is not enough to judge a model. <em>Evidence: the model that labels every message legitimate and still scores 80% while catching no spam (section 3).</em></li>
+<li>A generative tool speeds up work but responsibility stays with the programmer. <em>Evidence: the risk of hallucination and of errors that do not show at run time (section 6).</em></li>
+</ul>
+<h3>Key recommendations and challenges</h3>
+<ul>
+<li><strong>Recommendations:</strong> choose the approach by problem and data, start with the simplest solution, measure with more than one metric, and test any generated output before adopting it.</li>
+<li><strong>Challenges:</strong> the numbers and code in the research are simplified for explanation and are not real experiment results, the proposed survey has not been carried out yet, and the number of sources is small.</li>
+</ul></section>
+<section id="en-conclusion"><p class="tag">08</p><h2>Conclusion and Recommendations</h2><p>The programmer's role moves from defining the rules to providing good data, training the model and evaluating it. With generative tools, verifying outputs becomes an essential part of the work.</p>
+<p>To answer the research question: the difference is large in where the decision rule comes from. In traditional programming the programmer writes it explicitly; in machine learning the model infers it from examples. The difference is not total, though. In both, the programmer must understand the problem, analyse examples, test results, handle errors and protect user privacy. The programmer's decisions still matter in machine learning, through the choice of data, measures and blocking threshold.</p>
+<p><strong>Our recommendations:</strong></p>
+<ul>
+<li>Choose the method according to the problem and available data</li>
+<li>Start with the simplest solution and move to a more complex one when needed</li>
+<li>Take care that data is correct and varied</li>
+<li>Measure performance with more than accuracy</li>
+<li>Let users correct classifications</li>
+<li>Protect personal data in messages</li>
+<li>Do not adopt any generated output before testing it</li>
+</ul>
+<h3>Questions for future research</h3>
+<ul>
+<li>How does performance change on Arabic messages and dialects?</li>
+<li>What is the practical difference in performance and cost between a simple model and a deep network on the same data?</li>
+<li>How can a blocking decision be explained to the user clearly?</li>
+</ul></section><section id="en-refs"><p class="tag">09</p><h2>References</h2><ul>
+<li><a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google for Developers: Supervised Learning</a></li>
+<li><a href="https://cloud.google.com/discover/what-is-supervised-learning">Google Cloud: What is supervised learning?</a></li>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/">Google for Developers: Rules of Machine Learning</a></li>
+<li><a href="https://www.ibm.com/topics/neural-networks">IBM: What is a neural network?</a></li>
+<li><a href="https://www.ibm.com/topics/deep-learning">IBM: What is deep learning?</a></li>
+<li><a href="https://www.ibm.com/think/topics/ai-hallucinations">IBM: What are AI hallucinations?</a></li>
+</ul></section><section id="en-ai"><p class="tag">10</p><h2>AI Use Disclosure</h2>
+<div class="scroll"><table><thead><tr><th>Tool used</th><th>Which part?</th><th>How was it used?</th></tr></thead><tbody>
+<tr><td>Claude</td><td>Site structure and content draft</td><td>Suggested the organisation and wrote a first draft that the team must review and check against its sources</td></tr>
+<tr><td>[Tool name, if any]</td><td>[Part]</td><td>[How was it used?]</td></tr>
+</tbody></table></div>
+<p>The team completes the remaining rows honestly, listing any tool any member used.</p></section>
+<section id="en-appendix"><p class="tag">11</p><h2>Appendices</h2>
+<ul>
+<li>Appendix 1: <a href="#en-s1">Simplified rule code</a> (student 1).</li>
+<li>Appendix 2: <a href="#en-s2">Model metrics calculation table</a> (student 2).</li>
+<li>Appendix 3: <a href="#en-s4">Short survey form</a> (student 4).</li>
+<li>Appendix 4: session follow-up forms: [to be added by the team].</li>
+</ul></section>
+<section id="en-team"><h2>Research team</h2><div class="scroll"><table><thead><tr><th>#</th><th>Student</th><th>Section / product</th><th>Role in the team</th></tr></thead><tbody>
+<tr><td>1</td><td>Mohamed</td><td>AI and traditional programming</td><td>Programming implementation lead</td></tr>
+<tr><td>2</td><td>Yassen</td><td>Machine learning</td><td>Data and metrics lead</td></tr>
+<tr><td>3</td><td>Daniel</td><td>Deep learning</td><td>Technical explanation lead</td></tr>
+<tr><td>4</td><td>Mina</td><td>Comparing the approaches</td><td>Team coordinator and report compiler</td></tr>
+<tr><td>5</td><td>Abdelrahman</td><td>Generative AI</td><td>Verification and risks lead</td></tr>
+</tbody></table></div><p>The team agreed that each student works on their own section independently, with a short meeting after each session to review progress and log changes.</p><div class="grid"><div class="card"><span class="av">1</span><strong>Mohamed</strong><small>AI &amp; programming</small></div><div class="card"><span class="av">2</span><strong>Yassen</strong><small>Machine learning</small></div><div class="card"><span class="av">3</span><strong>Daniel</strong><small>Deep learning</small></div><div class="card"><span class="av">4</span><strong>Mina</strong><small>Comparison</small></div><div class="card"><span class="av">5</span><strong>Abdelrahman</strong><small>Generative AI</small></div></div></section></main>
+<footer class="wrap">The site structure and content draft were prepared with the help of AI (Claude). · <a href="#en-home">Back to top ↑</a></footer></div>
+<canvas id="sky" aria-hidden="true"></canvas><script>
+const c=document.getElementById('sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let D=[],W=0,last=0;
+function size(){c.height=innerHeight;if(innerWidth===W)return;W=c.width=innerWidth;D=Array.from({length:Math.ceil(W/22)},()=>({y:Math.random()*innerHeight,v:6+Math.random()*10,n:5+Math.random()*12|0}))}
+addEventListener('resize',()=>{size();if(still)paint()});size();
+function paint(){x.clearRect(0,0,c.width,c.height);x.font='14px monospace';D.forEach((d,i)=>{for(let k=0;k<d.n;k++){x.fillStyle=k?'rgba(0,255,140,'+(.4*(1-k/d.n))+')':'rgba(220,255,235,.8)';x.fillText((i*7+k*13+(d.y/90|0))%3%2,i*22+6,d.y-k*18)}if(!still){d.y+=d.v;if(d.y-d.n*18>c.height)d.y=0}})}
+function draw(t){if(t-last>80){last=t;paint()}requestAnimationFrame(draw)}
+paint();if(!still)requestAnimationFrame(draw);
+</script><script>
+const A=document.getElementById('home'),E=document.getElementById('en-home');
+function setLang(l){E.hidden=l!=='en';A.hidden=l==='en';try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('button.lang').forEach(b=>b.onclick=()=>{setLang(b.lang);scrollTo({top:0,behavior:'instant'})});
+try{if(localStorage.getItem('lang')==='en')setLang('en')}catch(e){}
+</script>
+<script>
+function savePDF(){var ar=document.documentElement.lang!=='en'&&!document.getElementById('home').hidden;
+try{window.print()}catch(e){}
+var t=document.getElementById('pdftoast');if(!t){t=document.createElement('div');t.id='pdftoast';t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;background:#22d3ee;color:#04101c;padding:12px 18px;border-radius:14px;font:700 15px/1.7 Cairo,Tahoma,sans-serif;z-index:99;text-align:center;box-shadow:0 0 24px #22d3ee88';document.body.appendChild(t)}
+t.textContent=ar?'لو ما فتحتش نافذة الطباعة: افتح الرابط في Chrome مباشرة، ثم من القائمة اختر مشاركة ← طباعة ← حفظ كـ PDF (أو Ctrl+P)':'If no print window opened: open the link directly in Chrome, then use menu → Share → Print → Save as PDF (or Ctrl+P)';
+t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},9000)}
+</script>
+<style>
+#deck{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:radial-gradient(60% 40% at 12% 0,#00c8ff24,transparent 70%),radial-gradient(55% 40% at 100% 75%,#7c5cff22,transparent 70%),#060a14;color:#e8eefc;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#deck .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;font:700 14px Cairo,Tahoma,sans-serif;color:#8fa1c2}
+#deck .prog{height:3px;background:#1b2a47}#deck .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00b8ff,#7c5cff);transition:width .3s}
+#deck .x{background:none;border:1px solid #1b2a47;color:#e8eefc;border-radius:99px;padding:6px 16px;font:700 14px Cairo,Tahoma,sans-serif}
+#deck .stage{flex:1;overflow:auto;display:flex;padding:12px 20px}
+#deck .slide{margin:auto;width:100%;max-width:760px;animation:dk .35s ease}
+@keyframes dk{from{opacity:0;transform:translateY(12px)}}
+#deck h2{font:800 clamp(1.5rem,6vw,2.4rem)/1.5 Cairo,Tahoma,sans-serif;color:#fff;margin:0 0 14px}
+#deck h2::before,#deck h2::after{content:none}
+#deck .k{font:12px monospace;letter-spacing:.2em;color:#22d3ee;text-transform:uppercase;margin:0 0 6px}
+#deck p,#deck li{font-size:clamp(1rem,4.2vw,1.25rem);line-height:1.9;margin:6px 0}
+#deck ul{padding-inline-start:1.2em;margin:8px 0}
+#deck pre{direction:ltr;text-align:left;background:#0b1324;border:1px solid #1b2a47;border-radius:12px;padding:12px;font-size:14px;line-height:1.6;overflow:auto}
+#deck .big{font-size:clamp(1.3rem,5.5vw,2rem);font-weight:800;line-height:1.7;color:#fff}
+#deck .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#deck .box{background:#0e1729;border:1px solid #1b2a47;border-radius:14px;padding:12px 14px}#deck .box b{color:#22d3ee;display:block}
+#deck .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 14px}
+#deck .nav button{min-width:96px;border:0;border-radius:99px;padding:12px 18px;font:800 15px Cairo,Tahoma,sans-serif;color:#04101c;background:linear-gradient(90deg,#00b8ff,#7c5cff)}
+#deck .nav button:disabled{opacity:.3}
+#deck .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#deck .dots i{width:8px;height:8px;border-radius:50%;background:#1b2a47}#deck .dots i.on{background:#22d3ee}
+@media print{#deck{display:none!important}}
+</style>
+<div id="deck" hidden><div class="bar"><span id="dkc"></span><button class="x" type="button" onclick="closeDeck()" id="dkx"></button></div><div class="prog"><i id="dkp"></i></div><div class="stage" id="dks"></div><div class="nav"><button type="button" id="dkprev" onclick="dkGo(-1)"></button><div class="dots" id="dkd"></div><button type="button" id="dknext" onclick="dkGo(1)"></button></div></div>
+<script>
+(function(){
+var S={ar:{dir:'rtl',x:'إغلاق ✕',p:'السابق',n:'التالي',of:' من ',s:[
+['Spam or not spam?','<h2>إلى أي مدى يختلف دور المبرمج في كتابة القواعد صراحةً عن دوره في تدريب نموذج تعلم آلي عند تصنيف البريد المزعج؟</h2><p>بحث علمي · فريق من 5 طلاب</p>'],
+['01 / المشكلة','<h2>لماذا البريد المزعج؟</h2><ul><li>مشكلة يعرفها كل مستخدم للبريد.</li><li>يمكن حلها بأكثر من طريقة، فتظهر الفروق بين التقنيات.</li><li>مشكلة متغيرة: المرسلون يبدّلون أساليبهم.</li><li>الخطأ له ثمن في الاتجاهين: احتيال يمر، أو رسالة مهمة تُحجب.</li></ul>'],
+['02 / البرمجة التقليدية','<h2>المبرمج يكتب القواعد</h2><pre>if sender in blocked_list:\n    result = "spam"\nelif "free prize" in message.lower():\n    result = "spam"\nelse:\n    result = "not spam"</pre><ul><li>سبب كل قرار واضح.</li><li>يسهل التحايل عليها، وتتراكم القواعد فيصعب تحديثها.</li></ul>'],
+['03 / تعلم الآلة','<h2>المبرمج يدرّب نموذجًا</h2><ul><li>جمع البيانات وتسميتها: «مزعج» أو «سليم».</li><li>تجهيزها وتقسيمها للتدريب والاختبار.</li><li>التقييم على رسائل لم يرها النموذج، ثم المتابعة وإعادة التدريب.</li></ul><p class="big">الدقة العامة وحدها لا تكفي: نموذج يصنّف كل شيء «سليم» يحقق 80% دون كشف أي رسالة مزعجة.</p>'],
+['04 / التعلم العميق','<h2>شبكات عصبية متعددة الطبقات</h2><ul><li>تتعلم الخصائص من البيانات بدل اختيارها يدويًا.</li><li>تتدرب بالانتشار العكسي وتعديل الأوزان.</li><li>تحتاج بيانات وحوسبة أكثر، ويصعب تفسير قرارها.</li><li>ليست دائمًا الخيار الأفضل: قد يكفي نموذج بسيط.</li></ul>'],
+['05 / المقارنة','<h2>دور المبرمج في كل نهج</h2><div class="row"><div class="box"><b>البرمجة التقليدية</b>المدخلات: قواعد يكتبها<br>التحديث: شرط جديد لكل حيلة<br>التفسير: عالٍ</div><div class="box"><b>تعلم الآلة</b>المدخلات: بيانات مسماة<br>التحديث: أمثلة جديدة وإعادة تدريب<br>التفسير: يختلف</div></div><p>الأفضل غالبًا نهج مختلط: قواعد للمؤكد ونموذج لبقية الرسائل.</p>'],
+['06 / الذكاء التوليدي','<h2>مساعد سريع، والمسؤولية على المبرمج</h2><ul><li>يقترح شيفرة ويشرح الأخطاء ويكتب الاختبارات.</li><li>الهلوسة: كلام مقنع لكنه خاطئ أو مختلق، مثل دالة غير موجودة.</li><li>التحقق: شغّل الكود، راجع التوثيق، افتح كل مصدر، واطلب مراجعة بشرية.</li></ul>'],
+['07 / الخلاصة','<h2>الإجابة عن سؤال البحث</h2><ul><li>الدور ينتقل من كتابة القرار إلى تعليم النموذج كيف يتخذه.</li><li>الاختلاف كبير في الطريقة، لكن فهم المشكلة والاختبار والمسؤولية يبقون على المبرمج في الحالتين.</li><li>اختر النهج حسب المشكلة والبيانات، وابدأ بالأبسط.</li></ul>'],
+['فريق البحث','<h2>شكرًا لكم</h2><p>محمد · يس · دانيال · مينا · عبدالرحمن</p>']]},
+en:{dir:'ltr',x:'Close ✕',p:'Back',n:'Next',of:' of ',s:[
+['Spam or not spam?',"<h2>To what extent does the programmer's role in writing explicit rules differ from the role in training a machine learning model to classify spam?</h2><p>A research project · a team of 5 students</p>"],
+['01 / The problem','<h2>Why spam?</h2><ul><li>Every email user knows the problem.</li><li>It can be solved in more than one way, which shows the differences between techniques.</li><li>It keeps changing: spammers change their methods.</li><li>Mistakes cost in both directions: a scam gets through, or an important message is blocked.</li></ul>'],
+['02 / Traditional programming','<h2>The programmer writes the rules</h2><pre>if sender in blocked_list:\n    result = "spam"\nelif "free prize" in message.lower():\n    result = "spam"\nelse:\n    result = "not spam"</pre><ul><li>The reason for each decision is clear.</li><li>Easy to evade, and the rules pile up and become hard to update.</li></ul>'],
+['03 / Machine learning','<h2>The programmer trains a model</h2><ul><li>Collect and label data: "spam" or "not spam".</li><li>Prepare it and split it for training and testing.</li><li>Evaluate on unseen messages, then monitor and retrain.</li></ul><p class="big">Overall accuracy alone is not enough: a model that calls everything legitimate scores 80% without catching any spam.</p>'],
+['04 / Deep learning','<h2>Multi-layer neural networks</h2><ul><li>They learn features from data instead of hand-picked ones.</li><li>They train by backpropagation, adjusting weights.</li><li>They need more data and computing, and their decisions are hard to explain.</li><li>Not always the best choice: a simple model may be enough.</li></ul>'],
+['05 / Comparison','<h2>The programmer&#8217;s role in each approach</h2><div class="row"><div class="box"><b>Traditional programming</b>Input: rules they write<br>Updating: a new condition per trick<br>Explainability: high</div><div class="box"><b>Machine learning</b>Input: labelled data<br>Updating: new examples and retraining<br>Explainability: varies</div></div><p>Often best is a hybrid: rules for the certain cases, a model for the rest.</p>'],
+['06 / Generative AI','<h2>A fast helper, but the programmer stays responsible</h2><ul><li>Suggests code, explains errors and writes tests.</li><li>Hallucination: convincing but wrong or invented output, such as a function that does not exist.</li><li>Verify: run the code, check the docs, open every source, and keep a human review.</li></ul>'],
+['07 / Conclusion','<h2>Answering the research question</h2><ul><li>The role moves from writing the decision to teaching the model how to make it.</li><li>The difference in method is large, but understanding the problem, testing and responsibility stay with the programmer in both.</li><li>Choose the approach by problem and data, and start simple.</li></ul>'],
+['Research team','<h2>Thank you</h2><p>Mohamed · Yassen · Daniel · Mina · Abdelrahman</p>']]}};
+var L,i=0,d=document.getElementById('deck');
+function lang(){var h=document.getElementById('home');return (h&&h.hidden)?'en':'ar'}
+function draw(){var s=L.s[i];document.getElementById('dks').innerHTML='<div class="slide"><p class="k">'+s[0]+'</p>'+s[1]+'</div>';document.getElementById('dks').scrollTop=0;
+document.getElementById('dkc').textContent=(i+1)+L.of+L.s.length;document.getElementById('dkp').style.width=((i+1)/L.s.length*100)+'%';
+document.getElementById('dkprev').disabled=i==0;document.getElementById('dknext').disabled=i==L.s.length-1;
+document.getElementById('dkd').innerHTML=L.s.map(function(_,k){return '<i class="'+(k==i?'on':'')+'"></i>'}).join('')}
+window.openDeck=function(){L=S[lang()];i=0;d.dir=L.dir;d.lang=lang();document.getElementById('dkx').textContent=L.x;document.getElementById('dkprev').textContent=(L.dir=='rtl'?'→ ':'← ')+L.p;document.getElementById('dknext').textContent=L.n+(L.dir=='rtl'?' ←':' →');d.hidden=false;document.body.style.overflow='hidden';draw()};
+window.closeDeck=function(){d.hidden=true;document.body.style.overflow=''};
+window.dkGo=function(n){var k=i+n;if(k<0||k>=L.s.length)return;i=k;draw()};
+document.addEventListener('keydown',function(e){if(d.hidden)return;var r=L.dir=='rtl';
+if(e.key=='Escape')closeDeck();else if(e.key==' '||e.key=='PageDown'||e.key==(r?'ArrowLeft':'ArrowRight'))dkGo(1);else if(e.key=='PageUp'||e.key==(r?'ArrowRight':'ArrowLeft'))dkGo(-1)});
+var sx=null;d.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<60)return;var r=L.dir=='rtl';dkGo((dx<0)==r?-1:1)},{passive:true});
+})();
+</script>
+</body></html>
